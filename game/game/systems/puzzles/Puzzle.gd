@@ -22,6 +22,7 @@ func _check() -> void:
 	is_solved = true
 	GameData.set_world_state(_save_key(), true)
 	_on_solved(false)
+	print("zizi")
 	solved.emit(false)
 
 func _restore_solved() -> void:

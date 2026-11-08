@@ -24,7 +24,12 @@ func set_state(value: int) -> void:
 	if value == state: return
 	state = value
 	_apply_state()
-	state_changed.emit(initial_state)
+	state_changed.emit(self)
 
 func _apply_state() -> void:
 	sprite.play("state_%d" % state)
+
+func reset() -> void:
+	locked = false
+	set_state(0)
+	_apply_state()

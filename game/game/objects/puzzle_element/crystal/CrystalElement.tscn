@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://brqr2w4imkrhy"]
+
+[ext_resource type="PackedScene" uid="uid://3h0hs7y8b3t4" path="res://game/objects/puzzle_element/PuzzleElement.tscn" id="1_kigqh"]
+[ext_resource type="Script" uid="uid://esqbti6c2dxb" path="res://game/objects/puzzle_element/crystal/CrystalElement.gd" id="2_nf38t"]
+[ext_resource type="Texture2D" uid="uid://bmiwlgldrxn65" path="res://assets/sprites/puzzle/crystals/crystal_broken.png" id="3_5vini"]
+[ext_resource type="Texture2D" uid="uid://bwle1w7jmgj1v" path="res://assets/sprites/puzzle/crystals/crystal_whole.png" id="3_nf38t"]
+[ext_resource type="Texture2D" uid="uid://dhikuhftbs00n" path="res://assets/sprites/puzzle/crystals/crystal_cracked.png" id="4_r1p70"]
+[ext_resource type="Texture2D" uid="uid://b1bvbx3swff5y" path="res://assets/sprites/puzzle/crystals/crystal_shard.png" id="5_gmo06"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gwtow"]
+atlas = ExtResource("4_r1p70")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uwnt8"]
+atlas = ExtResource("5_gmo06")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hc06l"]
+atlas = ExtResource("3_5vini")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4ilc"]
+atlas = ExtResource("3_nf38t")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3va4m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gwtow")
+}],
+"loop": true,
+"name": &"broken",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uwnt8")
+}],
+"loop": true,
+"name": &"cracked",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hc06l")
+}],
+"loop": true,
+"name": &"shard",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a4ilc")
+}],
+"loop": true,
+"name": &"whole",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_5vini"]
+colors = PackedColorArray(0.54509807, 0.42745098, 0.6117647, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_r1p70"]
+gradient = SubResource("Gradient_5vini")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="PuzzleElement" unique_id=56928286 instance=ExtResource("1_kigqh")]
+script = ExtResource("2_nf38t")
+shape = 0
+energy_off = 0.3
+energy_on = 1.5
+fade_time = 0.25
+
+[node name="AnimatedSprite2D" parent="." index="1" unique_id=910724981]
+sprite_frames = SubResource("SpriteFrames_3va4m")
+animation = &"cracked"
+
+[node name="PointLight2D" type="PointLight2D" parent="." index="3" unique_id=2027836100]
+energy = 1.5
+texture = SubResource("GradientTexture2D_r1p70")

@@ -104,9 +104,9 @@ script = ExtResource("2_sqfkd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1581491042]
 sprite_frames = SubResource("SpriteFrames_eqhfx")
-animation = &"hint"
 
 [node name="Interact_zone" type="Area2D" parent="." unique_id=442275037]
+visible = false
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interact_zone" unique_id=1219635067]
@@ -114,6 +114,7 @@ position = Vector2(-0.5, 16)
 shape = SubResource("RectangleShape2D_ej185")
 
 [node name="Hint_zone" type="Area2D" parent="." unique_id=1356702271]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hint_zone" unique_id=1713189002]
 position = Vector2(-0.5, 16)
