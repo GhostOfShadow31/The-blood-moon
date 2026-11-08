@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://3h0hs7y8b3t4"]
+
+[ext_resource type="Script" uid="uid://dpt2084n7qrv4" path="res://game/objects/puzzle_element/PuzzleElement.gd" id="1_myqcm"]
+[ext_resource type="Texture2D" uid="uid://begnfmxr5pvdp" path="res://assets/sprites/characters/pnjs/pillar/pillar.png" id="2_23fad"]
+[ext_resource type="Script" uid="uid://doawpfh7v0fls" path="res://game/objects/puzzle_element/PuzzleInteraction.gd" id="2_mhgr4"]
+[ext_resource type="Texture2D" uid="uid://b4egtw2861e3x" path="res://assets/sprites/misc/arrow_icon.png" id="3_h5oho"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5oho"]
+atlas = ExtResource("2_23fad")
+region = Rect2(0, 0, 32, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mhgr4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h5oho")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhgr4"]
+atlas = ExtResource("3_h5oho")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tt2k8"]
+atlas = ExtResource("3_h5oho")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fioqf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mhgr4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tt2k8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="PuzzleElement" type="Node2D" unique_id=56928286]
+script = ExtResource("1_myqcm")
+
+[node name="Interaction" type="Node" parent="." unique_id=1363978598]
+script = ExtResource("2_mhgr4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=910724981]
+sprite_frames = SubResource("SpriteFrames_mhgr4")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1759681110]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1189584095]
+
+[node name="Indicator" type="AnimatedSprite2D" parent="." unique_id=1829477902]
+sprite_frames = SubResource("SpriteFrames_fioqf")
