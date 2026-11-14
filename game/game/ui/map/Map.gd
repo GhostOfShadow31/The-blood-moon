@@ -50,7 +50,7 @@ func refresh_markers_list() -> void:
 # Marque une salle comme découverte
 # Cette dernière st donc visible sur la carte
 func discover_room(room_id: int) -> void:
-	GameData.add_room(room_id)
+	GameData.add_room(room_id, GameData.MAPS.CAVE)
 
 # Rend la carte active (refresh etc)
 func set_active(value: bool) -> void:
@@ -78,7 +78,7 @@ func set_active(value: bool) -> void:
 func refresh() -> void:
 	var map_container: Control = current_map.get_node("Rooms")
 	for i in range(current_level.get_rooms_number()):
-		map_container.get_child(i).visible = GameData.has_room(i + 1)
+		map_container.get_child(i).visible = GameData.has_room(i + 1, GameData.MAPS.CAVE)
 	
 	var normalized: Vector2 = (player.global_position - current_level.get_camera_bounds().position) / current_level.get_camera_bounds().size
 	var player_marker: Marker2D = current_map.get_node("Markers/PlayerMarker")

@@ -72,33 +72,27 @@ func has_collectible(item: Item) -> bool:
 func add_quest(quest: Quest, state: Quest.State) -> void:
 	var quest_data: Dictionary = {
 		"state": state,
-		"clues": quest.clues_bool
+		"clues": quest.clues_bool.duplicate()
 	}
 	data["journal"]["quests"][quest] = quest_data
 
 func set_quest_state(quest: Quest, state: Quest.State) -> void:
+	if not data["journal"]["quests"].has(quest): return
 	var quest_data: Dictionary = data["journal"]["quests"].get(quest)
-	if quest_data == null:
-		return
 	quest_data["state"] = state
 	data["journal"]["quests"][quest] = quest_data
 
 func get_quest_state(quest: Quest) -> Variant:
-	var quest_data: Dictionary = data["journal"]["quests"].get(quest)
-	if quest_data == null:
-		return null
-	return quest_data["state"]
+	if not data["journal"]["quests"].has(quest): return
+	return data["journal"]["quests"].get(quest)["state"]
 
 func get_quest_clues(quest: Quest) -> Variant:
-	var quest_data: Dictionary = data["journal"]["quests"].get(quest)
-	if quest_data == null:
-		return null
-	return quest_data["clues"]
+	if not data["journal"]["quests"].has(quest): return
+	return data["journal"]["quests"].get(quest)["clues"]
 
 func validate_quest_clue(quest: Quest, clue_index: int) -> void:
+	if not data["journal"]["quests"].has(quest): return
 	var quest_data: Dictionary = data["journal"]["quests"].get(quest)
-	if quest_data == null:
-		return
 	var clues: Array[bool] = quest_data["clues"]
 	if clue_index < 0 or clue_index >= clues.size():
 		return
@@ -122,12 +116,13 @@ func has_ability(ability: Ability) -> bool:
 	return data["journal"]["abilities"].has(ability)
 
 # -- Map --
-func add_room(room_id: int) -> void:
-	if not data["map"]["cave"]["rooms"].has(room_id):
-		data["map"]["cave"]["rooms"].append(room_id)
+func add_room(room_id: int, map: MAPS) -> void:
+	var rooms: Array = data["map"][maps[map]]["rooms"]
+	if not rooms.has(room_id):
+		rooms.append(room_id)
 
-func has_room(room_id: int) -> bool:
-	return data["map"]["cave"]["rooms"].has(room_id)
+func has_room(room_id: int, map: MAPS) -> bool:
+	return data["map"][maps[map]]["rooms"].has(room_id)
 
 func add_marker(marker: PlaceableMarker, map: MAPS) -> void:
 	data["map"][maps[map]]["markers"].append({
