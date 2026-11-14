@@ -912,7 +912,7 @@ offset_right = 2000.0
 offset_bottom = 1712.0
 color = Color(0.0399, 0.0399, 0.07, 1)
 
-[node name="Lights" type="Node" parent="Environment" unique_id=1094756593]
+[node name="Lights" type="Node2D" parent="Environment" unique_id=1078422094]
 
 [node name="Exit" type="PointLight2D" parent="Environment/Lights" unique_id=1934652324]
 position = Vector2(1123, 1)
@@ -1049,7 +1049,7 @@ tile_set = SubResource("TileSet_qr2qm")
 
 [node name="Entities" type="Node" parent="." unique_id=763739092]
 
-[node name="Enemies" type="Node" parent="Entities" unique_id=1232272014]
+[node name="Enemies" type="Node2D" parent="Entities" unique_id=924835110]
 
 [node name="CaveSlime_01" parent="Entities/Enemies" unique_id=1655714619 instance=ExtResource("11_7r60c")]
 position = Vector2(1129, 1307)
@@ -1074,7 +1074,7 @@ position = Vector2(489, 635)
 
 [node name="Objects" type="Node" parent="." unique_id=963246101]
 
-[node name="Walls" type="Node" parent="Objects" unique_id=742955828]
+[node name="Walls" type="Node2D" parent="Objects" unique_id=2023990136]
 
 [node name="DestructibleWall_01" parent="Objects/Walls" unique_id=2037948174 instance=ExtResource("12_qr2qm")]
 position = Vector2(856, 1241)
@@ -1150,7 +1150,7 @@ rotation = 1.5707964
 hit_direction = 2
 anim_name = "idle_3"
 
-[node name="Loots" type="Node" parent="Objects" unique_id=734149988]
+[node name="Loots" type="Node2D" parent="Objects" unique_id=1596952496]
 
 [node name="Loot" parent="Objects/Loots" unique_id=1710938643 instance=ExtResource("13_4fjvv")]
 position = Vector2(608, 1691)
@@ -1159,7 +1159,7 @@ ExtResource("15_65gun"): 2,
 ExtResource("16_q0j37"): 1
 })
 
-[node name="Decor" type="Node" parent="Objects" unique_id=256970970]
+[node name="Decor" type="Node2D" parent="Objects" unique_id=304452681]
 
 [node name="DeadSlime" parent="Objects/Decor" unique_id=1471190440 instance=ExtResource("10_y71it")]
 position = Vector2(536, 1371)
@@ -1194,7 +1194,7 @@ position = Vector2(1050, 618)
 
 [node name="Markers" type="Node" parent="." unique_id=364397626]
 
-[node name="Spawn" type="Node" parent="Markers" unique_id=5112590]
+[node name="Spawn" type="Node2D" parent="Markers" unique_id=1139955426]
 
 [node name="Default" type="Marker2D" parent="Markers/Spawn" unique_id=1077837434]
 position = Vector2(920, 859)
@@ -1202,7 +1202,8 @@ position = Vector2(920, 859)
 [node name="SpawnPoint_01" type="Marker2D" parent="Markers/Spawn" unique_id=999550475]
 position = Vector2(1122, 0)
 
-[node name="Recovery" type="Node" parent="Markers" unique_id=1296882003]
+[node name="Recovery" type="Node2D" parent="Markers" unique_id=1963799384]
+visible = false
 
 [node name="RecoveryPoint_01" type="Marker2D" parent="Markers/Recovery" unique_id=516770975]
 position = Vector2(904, 1600)
@@ -1237,7 +1238,8 @@ position = Vector2(472, 976)
 [node name="RecoveryPoint_11" type="Marker2D" parent="Markers/Recovery" unique_id=1651625795]
 position = Vector2(400, 576)
 
-[node name="Death" type="Node" parent="Markers" unique_id=559754468]
+[node name="Death" type="Node2D" parent="Markers" unique_id=1440944829]
+visible = false
 
 [node name="DeathPosition_01" type="Marker2D" parent="Markers/Death" unique_id=680321993]
 position = Vector2(814, 1600)
