@@ -73,9 +73,15 @@ energy_off = 0.3
 energy_on = 1.5
 fade_time = 0.25
 
+[node name="Interaction" parent="." index="0" unique_id=1363978598 node_paths=PackedStringArray("area")]
+area = NodePath("../Area2D")
+
 [node name="AnimatedSprite2D" parent="." index="1" unique_id=910724981]
 sprite_frames = SubResource("SpriteFrames_3va4m")
 animation = &"cracked"
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(1759681110) index="0" unique_id=1189584095]
+visible = false
 
 [node name="PointLight2D" type="PointLight2D" parent="." index="3" unique_id=2027836100]
 energy = 1.5

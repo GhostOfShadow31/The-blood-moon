@@ -10,5 +10,5 @@ func interact() -> void:
 
 # Vérifie si un objet est récupérer, enregistre et déclenche la dispartition de l'objet
 func collect() -> void:
-	# TODO : enregistrer ke collectible avec unique_id
+	# TODO : enregistrer le collectible avec unique_id
 	queue_free()

@@ -52,11 +52,11 @@ func switch_to_death_ambiance(value: bool) -> void:
 		tween.tween_property(map.canva_modulate, "color", map.CANVAS_MODULATE_SHADE["default"], 0.75)
 
 func get_enemies() -> Array[Enemy]:
-	var pnjs: Array[Node] = map.pnjs.get_children()
+	var map_enemies: Array[Node] = map.enemies.get_children()
 	var enemies: Array[Enemy] = []
-	for pnj: Node in pnjs:
-		if pnj is Enemy:
-			enemies.append(pnj)
+	for enemy: Node in map_enemies:
+		if enemy is Enemy:
+			enemies.append(enemy)
 	
 	return enemies
 

@@ -2,9 +2,7 @@ class_name Game_data
 extends Node
 
 var data: Dictionary = {
-	"world": {
-		"cave": {}
-	},
+	"world": {},
 	"journal": {
 		"consumables": {},
 		"collectibles": {},
@@ -35,10 +33,10 @@ func show_all() -> void:
 
 # -- World --
 func set_world_state(id: String, value: Variant) -> void:
-	data["world"]["cave"][id] = value
+	data["world"][id] = value
 
 func get_state_world(id: String, default_value: Variant = null) -> Variant:
-	return data["world"]["cave"].get(id, default_value)
+	return data["world"].get(id, default_value)
 
 # -- Consommables --
 func add_consumable(item: Item, quantity: int) -> void:

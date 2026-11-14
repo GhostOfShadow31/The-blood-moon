@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://by4w4ud610phb"]
+
+[ext_resource type="Script" uid="uid://bu2nvnkyvqv0" path="res://game/objects/engraving/engraving.gd" id="1_h68ef"]
+[ext_resource type="Texture2D" uid="uid://sptnxdj5mx2k" path="res://assets/sprites/puzzle/engravings/engravings.png" id="2_wrus3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wrus3"]
+
+[node name="Engraving" type="Node2D" unique_id=1438073917 node_paths=PackedStringArray("area")]
+script = ExtResource("1_h68ef")
+area = NodePath("Area2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2078539083]
+texture = ExtResource("2_wrus3")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=295011310]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1304869056]
+visible = false
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_wrus3")
