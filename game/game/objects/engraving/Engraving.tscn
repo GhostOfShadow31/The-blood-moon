@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://by4w4ud610phb"]
 
 [ext_resource type="Script" uid="uid://bu2nvnkyvqv0" path="res://game/objects/engraving/engraving.gd" id="1_h68ef"]
+[ext_resource type="Resource" uid="uid://0b0avssjybgl" path="res://ressources/dialogues/cave_engraving_01.tres" id="2_4tvgv"]
 [ext_resource type="Texture2D" uid="uid://sptnxdj5mx2k" path="res://assets/sprites/puzzle/engravings/engravings.png" id="2_wrus3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wrus3"]
 
 [node name="Engraving" type="Node2D" unique_id=1438073917 node_paths=PackedStringArray("area")]
 script = ExtResource("1_h68ef")
+dialogue = ExtResource("2_4tvgv")
 area = NodePath("Area2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2078539083]

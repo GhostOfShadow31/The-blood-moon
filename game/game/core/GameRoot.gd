@@ -29,13 +29,10 @@ func _process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("debug_input"):
 		# Mettre ici ce que l'on veut pour debuguer (la touche est "!")
-		#GameData.show_all()
-		print(GameData.data.map.cave.markers)
+		GameData.show_all()
 	if event.is_action_pressed("ui_journal"):
-		player.is_ui_open = not player.is_ui_open
 		UI.toggle_journal()
 	elif event.is_action_pressed("ui_map"):
-		player.is_ui_open = not player.is_ui_open
 		UI.toggle_map()
 
 # Obtenir une scène à partir de son identifiant

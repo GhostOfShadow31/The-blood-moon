@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://rg8bmbw2sx6n" path="res://game/ui/UI.gd" id="1_74n88"]
 [ext_resource type="PackedScene" uid="uid://cf4g5cm3kokgm" path="res://game/ui/feedback/Feedback.tscn" id="3_gw2lh"]
+[ext_resource type="PackedScene" uid="uid://b1q4v0l0xuixb" path="res://game/ui/dialogue/Dialog.tscn" id="3_ijiyr"]
 [ext_resource type="PackedScene" uid="uid://b8l74qpmioypx" path="res://game/ui/map/Map.tscn" id="4_dhiur"]
 [ext_resource type="PackedScene" uid="uid://bnxtq54oatnke" path="res://game/ui/journal/Journal.tscn" id="5_tddda"]
 
@@ -29,11 +30,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.85, 0.85)
 
-[node name="Dialog" type="Control" parent="." unique_id=134859448]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Dialog" parent="." unique_id=396708576 instance=ExtResource("3_ijiyr")]
 
 [node name="Screens" type="Control" parent="." unique_id=969419131]
 layout_mode = 3

@@ -1197,7 +1197,7 @@ position = Vector2(1050, 618)
 [node name="Spawn" type="Node2D" parent="Markers" unique_id=1139955426]
 
 [node name="Default" type="Marker2D" parent="Markers/Spawn" unique_id=1077837434]
-position = Vector2(920, 859)
+position = Vector2(1018, 623)
 
 [node name="SpawnPoint_01" type="Marker2D" parent="Markers/Spawn" unique_id=999550475]
 position = Vector2(1122, 0)

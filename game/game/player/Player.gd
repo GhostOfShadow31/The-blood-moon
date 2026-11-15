@@ -5,6 +5,7 @@ var is_ui_open: bool = false
 
 func _ready() -> void:
 	anim_controller.setup(self, animated_sprite)
+	TranslationServer.set_locale("en")
 
 func _physics_process(delta: float) -> void:
 	update_timers(delta)

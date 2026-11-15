@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b1q4v0l0xuixb"]
+
+[ext_resource type="Script" uid="uid://d2yyvqudt5rll" path="res://game/ui/dialogue/dialog.gd" id="1_78aoi"]
+[ext_resource type="FontFile" uid="uid://bdxmh8fsijlqe" path="res://assets/fonts/monogram.ttf" id="2_ltlpg"]
+
+[node name="Dialog" type="Control" unique_id=396708576]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_78aoi")
+
+[node name="Panel" type="Panel" parent="." unique_id=158937136]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1930995114]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer" unique_id=894887505]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_constants/line_spacing = 1
+theme_override_fonts/font = ExtResource("2_ltlpg")
+theme_override_font_sizes/font_size = 5
+text = "HelloWorld!"
+horizontal_alignment = 1
+vertical_alignment = 1

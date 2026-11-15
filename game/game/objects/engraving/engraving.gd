@@ -1,6 +1,6 @@
 extends Interactable
 
-@export var id_dialogue: int
+@export var dialogue: DialogueData
 
 func interact() -> void:
-	print("Identifiant de dialogue: ", id_dialogue)
+	UI.open_dialogue(dialogue)
