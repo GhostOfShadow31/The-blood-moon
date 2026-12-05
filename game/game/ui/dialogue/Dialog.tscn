@@ -1,7 +1,35 @@
 [gd_scene format=3 uid="uid://b1q4v0l0xuixb"]
 
 [ext_resource type="Script" uid="uid://d2yyvqudt5rll" path="res://game/ui/dialogue/dialog.gd" id="1_78aoi"]
+[ext_resource type="Texture2D" uid="uid://b4m0p504nqb8h" path="res://assets/ui/dialogues/Dialog_font.png" id="2_cjpbx"]
 [ext_resource type="FontFile" uid="uid://bdxmh8fsijlqe" path="res://assets/fonts/monogram.ttf" id="2_ltlpg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0wql8"]
+atlas = ExtResource("2_cjpbx")
+region = Rect2(0, 40, 213, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nj7fp"]
+atlas = ExtResource("2_cjpbx")
+region = Rect2(0, 0, 213, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7igsv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0wql8")
+}],
+"loop": true,
+"name": &"bright",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nj7fp")
+}],
+"loop": true,
+"name": &"dark",
+"speed": 5.0
+}]
 
 [node name="Dialog" type="Control" unique_id=396708576]
 layout_mode = 3
@@ -13,6 +41,7 @@ grow_vertical = 2
 script = ExtResource("1_78aoi")
 
 [node name="Panel" type="Panel" parent="." unique_id=158937136]
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -30,6 +59,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Control" type="Control" parent="Panel/MarginContainer" unique_id=1635033855]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Panel/MarginContainer/Control" unique_id=1995341314]
+sprite_frames = SubResource("SpriteFrames_7igsv")
+animation = &"dark"
 
 [node name="Label" type="Label" parent="Panel/MarginContainer" unique_id=894887505]
 unique_name_in_owner = true
