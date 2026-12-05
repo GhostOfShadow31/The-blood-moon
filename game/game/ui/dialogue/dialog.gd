@@ -29,9 +29,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		_next()
 
 func _show_line() -> void:
-	print(keys)
-	print(tr(keys[index]))
-	print("--")
 	label.text = tr(keys[index])
 
 func _next() -> void:
