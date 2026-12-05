@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://c4vr27ue3dw66"]
+
+[ext_resource type="PackedScene" uid="uid://3h0hs7y8b3t4" path="res://game/objects/puzzle_element/PuzzleElement.tscn" id="1_n7ot4"]
+[ext_resource type="Texture2D" uid="uid://c7m8qfnw2qhvs" path="res://assets/sprites/puzzle/dolmens/dolmen_remains.png" id="2_2ueye"]
+[ext_resource type="Script" uid="uid://dmp8re3wr0hhd" path="res://game/objects/puzzle_element/dolmen/DolmenElement.gd" id="2_htu21"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htu21"]
+atlas = ExtResource("2_2ueye")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w6amq"]
+atlas = ExtResource("2_2ueye")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nyxaf"]
+atlas = ExtResource("2_2ueye")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2kuvv"]
+atlas = ExtResource("2_2ueye")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56byd"]
+atlas = ExtResource("2_2ueye")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aog0r"]
+atlas = ExtResource("2_2ueye")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0xne4"]
+atlas = ExtResource("2_2ueye")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6p6lf"]
+atlas = ExtResource("2_2ueye")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yt6as"]
+atlas = ExtResource("2_2ueye")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujoea"]
+atlas = ExtResource("2_2ueye")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrbq4"]
+atlas = ExtResource("2_2ueye")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7vb6"]
+atlas = ExtResource("2_2ueye")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nx2iw"]
+atlas = ExtResource("2_2ueye")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujshq"]
+atlas = ExtResource("2_2ueye")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rvcy3"]
+atlas = ExtResource("2_2ueye")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_114w2"]
+atlas = ExtResource("2_2ueye")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5prd8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htu21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w6amq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nyxaf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2kuvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_56byd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aog0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0xne4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6p6lf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yt6as")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujoea")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mrbq4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x7vb6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nx2iw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujshq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rvcy3")
+}],
+"loop": false,
+"name": &"active",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_114w2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_ej314"]
+colors = PackedColorArray(0.54509807, 0.42745098, 0.6117647, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dtaly"]
+gradient = SubResource("Gradient_ej314")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="PuzzleElement" unique_id=56928286 instance=ExtResource("1_n7ot4")]
+script = ExtResource("2_htu21")
+energy_off = 0.0
+energy_on = 0.1
+fade_time = 0.25
+
+[node name="Interaction" parent="." index="0" unique_id=1363978598 node_paths=PackedStringArray("area")]
+area = NodePath("../Area2D")
+
+[node name="AnimatedSprite2D" parent="." index="1" unique_id=910724981]
+sprite_frames = SubResource("SpriteFrames_5prd8")
+animation = &"default"
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(1759681110) index="0" unique_id=1189584095]
+visible = false
+scale = Vector2(2, 2)
+
+[node name="PointLight2D" type="PointLight2D" parent="." index="3" unique_id=698649124]
+position = Vector2(-1, 8)
+energy = 0.0
+texture = SubResource("GradientTexture2D_dtaly")
