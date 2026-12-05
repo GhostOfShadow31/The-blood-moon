@@ -1,15 +1,14 @@
 extends CanvasLayer
 
+enum CurrentPanel { NONE, JOURNAL, MAP, DIALOG }
+var current: CurrentPanel = CurrentPanel.NONE
+
 @onready var journal: Control = $Journal
 @onready var feedback: Control = $Feedback
 @onready var map: Control = $Map
 @onready var dialog: Dialog = $Dialog
 
 var player: Player = null
-
-var is_journal_visible: bool = false
-var is_map_visible: bool = false
-var is_dialog_active: bool = false
 
 # Initialise la map avec le joueur et le niveau dans lequel il est présent
 func initialize(p: Player, l: Level) -> void:
@@ -18,15 +17,13 @@ func initialize(p: Player, l: Level) -> void:
 
 # Détermine si le journal doit être affiché ou non
 func toggle_journal() -> void:
-	is_journal_visible = not is_journal_visible
-	player.is_ui_open = not player.is_ui_open
-	journal.set_active(is_journal_visible)
+	if current == CurrentPanel.JOURNAL: _close()
+	elif current == CurrentPanel.NONE: _open(CurrentPanel.JOURNAL)
 
 # Détermine si la carte doit être affichée ou non
 func toggle_map() -> void:
-	is_map_visible = not is_map_visible
-	player.is_ui_open = not player.is_ui_open
-	map.set_active(is_map_visible)
+	if current == CurrentPanel.MAP: _close()
+	elif current == CurrentPanel.NONE: _open(CurrentPanel.MAP)
 
 # Consomme unn objet consommable et renvoie un tableau des effets
 func consume(item: Item) -> Array[ItemEffect]:
@@ -42,9 +39,27 @@ func discover_room(room_id: int) -> void:
 
 # Ouvrir le dialogue
 func open_dialogue(dialogue: DialogueData) -> void:
+	if current == CurrentPanel.DIALOG: return
+	if current != CurrentPanel.NONE: _close()
+	current = CurrentPanel.DIALOG
 	player.is_ui_open = true
 	dialog.start(dialogue)
 	await dialog.finished
 	await get_tree().physics_frame
 	await get_tree().physics_frame
+	current = CurrentPanel.NONE
+	player.is_ui_open = false
+
+func _open(panel: CurrentPanel) -> void:
+	current = panel
+	player.is_ui_open = true
+	match current:
+		CurrentPanel.JOURNAL: journal.set_active(true)
+		CurrentPanel.MAP: map.set_active(true)
+
+func _close() -> void:
+	match current:
+		CurrentPanel.JOURNAL: journal.set_active(false)
+		CurrentPanel.MAP: map.set_active(false)
+	current = CurrentPanel.NONE
 	player.is_ui_open = false

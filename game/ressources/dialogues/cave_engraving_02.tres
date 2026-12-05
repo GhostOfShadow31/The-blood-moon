@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://bm1nk60chf4mr"]
+
+[ext_resource type="Script" uid="uid://dut0wldjhmovd" path="res://ressources/dialogues/dialogue_data.gd" id="1_srxil"]
+
+[resource]
+script = ExtResource("1_srxil")
+lines = Array[String](["CAVE_ENGRAVING_02_P1", "CAVE_ENGRAVING_02_P2"])
+metadata/_custom_type_script = "uid://dut0wldjhmovd"

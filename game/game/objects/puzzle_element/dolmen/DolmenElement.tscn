@@ -117,7 +117,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_rvcy3")
 }],
 "loop": false,
-"name": &"active",
+"name": &"demo",
 "speed": 10.0
 }, {
 "frames": [{
@@ -125,7 +125,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_114w2")
 }],
 "loop": true,
-"name": &"default",
+"name": &"idle",
 "speed": 5.0
 }]
 
@@ -140,7 +140,8 @@ fill_from = Vector2(0.5, 0.5)
 [node name="PuzzleElement" unique_id=56928286 instance=ExtResource("1_n7ot4")]
 script = ExtResource("2_htu21")
 energy_off = 0.0
-energy_on = 0.1
+energy_on = 1.5
+energy_demo = 0.3
 fade_time = 0.25
 
 [node name="Interaction" parent="." index="0" unique_id=1363978598 node_paths=PackedStringArray("area")]
@@ -148,7 +149,7 @@ area = NodePath("../Area2D")
 
 [node name="AnimatedSprite2D" parent="." index="1" unique_id=910724981]
 sprite_frames = SubResource("SpriteFrames_5prd8")
-animation = &"default"
+animation = &"idle"
 
 [node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(1759681110) index="0" unique_id=1189584095]
 visible = false
@@ -156,5 +157,5 @@ scale = Vector2(2, 2)
 
 [node name="PointLight2D" type="PointLight2D" parent="." index="3" unique_id=698649124]
 position = Vector2(-1, 8)
-energy = 0.0
+energy = 1.5
 texture = SubResource("GradientTexture2D_dtaly")

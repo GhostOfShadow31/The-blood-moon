@@ -10,6 +10,7 @@ var index: int = 0
 var accepting: bool = false
 
 func _ready() -> void:
+	TranslationServer.set_locale("en")
 	hide()
 
 func start(dialogue: DialogueData) -> void:
@@ -28,6 +29,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		_next()
 
 func _show_line() -> void:
+	print(keys)
+	print(tr(keys[index]))
+	print("--")
 	label.text = tr(keys[index])
 
 func _next() -> void:
