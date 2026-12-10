@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c4vr27ue3dw66"]
 
 [ext_resource type="PackedScene" uid="uid://3h0hs7y8b3t4" path="res://game/objects/puzzle_element/PuzzleElement.tscn" id="1_n7ot4"]
-[ext_resource type="Texture2D" uid="uid://c7m8qfnw2qhvs" path="res://assets/sprites/puzzle/dolmens/dolmen_remains.png" id="2_2ueye"]
+[ext_resource type="Texture2D" uid="uid://c7m8qfnw2qhvs" path="res://assets/sprites/objects/puzzle/dolmens/dolmen_remains.png" id="2_2ueye"]
 [ext_resource type="Script" uid="uid://dmp8re3wr0hhd" path="res://game/objects/puzzle_element/dolmen/DolmenElement.gd" id="2_htu21"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_htu21"]

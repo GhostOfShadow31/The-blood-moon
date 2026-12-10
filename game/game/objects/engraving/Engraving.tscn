@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bu2nvnkyvqv0" path="res://game/objects/engraving/engraving.gd" id="1_h68ef"]
 [ext_resource type="Resource" uid="uid://0b0avssjybgl" path="res://ressources/dialogues/cave_engraving_01.tres" id="2_4tvgv"]
-[ext_resource type="Texture2D" uid="uid://sptnxdj5mx2k" path="res://assets/sprites/puzzle/engravings/engravings.png" id="2_wrus3"]
+[ext_resource type="Texture2D" uid="uid://sptnxdj5mx2k" path="res://assets/sprites/objects/puzzle/engravings/engravings.png" id="2_wrus3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wrus3"]
 

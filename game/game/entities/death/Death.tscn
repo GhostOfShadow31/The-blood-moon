@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cw1aiss6j7rwr"]
 
 [ext_resource type="Script" uid="uid://cb6lr8tdpxpnt" path="res://game/entities/death/Death.gd" id="1_itl63"]
-[ext_resource type="Texture2D" uid="uid://csvdfu3nv2u0f" path="res://assets/sprites/characters/Death/Unarmed_Idle.png" id="1_l3lee"]
+[ext_resource type="Texture2D" uid="uid://csvdfu3nv2u0f" path="res://assets/sprites/entities/npcs/death/Unarmed_Idle.png" id="1_l3lee"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iujqe"]
 atlas = ExtResource("1_l3lee")

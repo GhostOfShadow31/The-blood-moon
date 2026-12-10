@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b1q4v0l0xuixb"]
 
-[ext_resource type="Script" uid="uid://d2yyvqudt5rll" path="res://game/ui/dialogue/dialog.gd" id="1_78aoi"]
-[ext_resource type="Texture2D" uid="uid://b4m0p504nqb8h" path="res://assets/ui/dialogues/Dialog_font.png" id="2_cjpbx"]
+[ext_resource type="Script" uid="uid://d2yyvqudt5rll" path="res://game/ui/dialog/dialog.gd" id="1_78aoi"]
+[ext_resource type="Texture2D" uid="uid://b4m0p504nqb8h" path="res://assets/ui/dialog/Dialog_font.png" id="2_cjpbx"]
 [ext_resource type="FontFile" uid="uid://bdxmh8fsijlqe" path="res://assets/fonts/monogram.ttf" id="2_ltlpg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0wql8"]

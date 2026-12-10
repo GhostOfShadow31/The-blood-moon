@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://buf0sl1l7hrfo"]
 
 [ext_resource type="Script" uid="uid://qu3p1lahd8fp" path="res://game/objects/destructible_wall/Destructible_wall.gd" id="1_56aoi"]
-[ext_resource type="Texture2D" uid="uid://boqci5wntbomw" path="res://assets/sprites/characters/pnjs/destructible_wall/wall.png" id="2_u24hb"]
+[ext_resource type="Texture2D" uid="uid://boqci5wntbomw" path="res://assets/sprites/objects/wall/wall.png" id="2_u24hb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_56aoi"]
 size = Vector2(16, 64)
@@ -61,7 +61,7 @@ animations = [{
 }]
 
 [sub_resource type="Animation" id="Animation_u24hb"]
-length = 0.001
+length = 3.6
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true

@@ -1,10 +1,10 @@
 [gd_scene format=4 uid="uid://1576klnb6rhy"]
 
 [ext_resource type="Script" uid="uid://b381dt8nqgqmo" path="res://game/levels/intro/intro_scene.gd" id="1_gfuq4"]
-[ext_resource type="Texture2D" uid="uid://qy7oa7p71fji" path="res://assets/textures/intro/nuage.png" id="1_t5lmq"]
-[ext_resource type="Texture2D" uid="uid://dbx3a6edjh582" path="res://assets/textures/intro/particules.png" id="3_qvikk"]
-[ext_resource type="Texture2D" uid="uid://ccrs1p8cf3am8" path="res://assets/textures/intro/lune_de_sang.png" id="4_cwtqm"]
-[ext_resource type="Texture2D" uid="uid://d3gyig4rnx4iy" path="res://assets/textures/intro/titre.png" id="5_cwtqm"]
+[ext_resource type="Texture2D" uid="uid://qy7oa7p71fji" path="res://assets/levels/intro/nuage.png" id="1_t5lmq"]
+[ext_resource type="Texture2D" uid="uid://dbx3a6edjh582" path="res://assets/levels/intro/particules.png" id="3_qvikk"]
+[ext_resource type="Texture2D" uid="uid://ccrs1p8cf3am8" path="res://assets/levels/intro/lune_de_sang.png" id="4_cwtqm"]
+[ext_resource type="Texture2D" uid="uid://d3gyig4rnx4iy" path="res://assets/levels/intro/titre.png" id="5_cwtqm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4pthp"]
 texture = ExtResource("3_qvikk")

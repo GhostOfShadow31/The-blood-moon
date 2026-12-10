@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://3h0hs7y8b3t4" path="res://game/objects/puzzle_element/PuzzleElement.tscn" id="1_gvjp7"]
 [ext_resource type="Script" uid="uid://i14r6tomamso" path="res://game/objects/puzzle_element/mirror/MirrorElement.gd" id="2_32oxg"]
-[ext_resource type="Texture2D" uid="uid://bxtyjjdqdjsic" path="res://assets/sprites/puzzle/mirrors/Mirrors.png" id="3_3i36r"]
+[ext_resource type="Texture2D" uid="uid://bxtyjjdqdjsic" path="res://assets/sprites/objects/puzzle/mirrors/Mirrors.png" id="3_3i36r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7icor"]
 atlas = ExtResource("3_3i36r")
