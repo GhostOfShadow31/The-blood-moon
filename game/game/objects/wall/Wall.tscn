@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://buf0sl1l7hrfo"]
 
-[ext_resource type="Script" uid="uid://qu3p1lahd8fp" path="res://game/objects/destructible_wall/Destructible_wall.gd" id="1_56aoi"]
+[ext_resource type="Script" uid="uid://qu3p1lahd8fp" path="res://game/objects/wall/Wall.gd" id="1_56aoi"]
 [ext_resource type="Texture2D" uid="uid://boqci5wntbomw" path="res://assets/sprites/objects/wall/wall.png" id="2_u24hb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_56aoi"]
-size = Vector2(16, 64)
+size = Vector2(16, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d2odj"]
+size = Vector2(16, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c1kk7"]
 atlas = ExtResource("2_u24hb")
@@ -97,10 +100,10 @@ tracks/0/path = NodePath("Sprite/Top:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.008333325, 0.25833333, 0.5083333, 0.6583333, 0.80833334, 0.9583333, 2.2, 3.2, 3.4, 3.6),
-"transitions": PackedFloat32Array(0.5, 1, 0.3, 1, 0.3, 2.5, 0.4, 0.5, 0.5, 1),
+"times": PackedFloat32Array(0.008333325, 0.25833333, 0.5083333, 0.6583333, 0.80833334, 0.9583333, 2.2, 3.6),
+"transitions": PackedFloat32Array(0.5, 1, 0.3, 1, 0.3, 2.5, 0.4, 1),
 "update": 0,
-"values": [Vector2(0, -16), Vector2(0, -17), Vector2(0, -16), Vector2(0, -19), Vector2(0, -18), Vector2(0, -22), Vector2(0, -26), Vector2(0, -30), Vector2(0, -28), Vector2(0, -30)]
+"values": [Vector2(0, -16), Vector2(0, -17), Vector2(0, -16), Vector2(0, -19), Vector2(0, -18), Vector2(0, -22), Vector2(0, -36), Vector2(0, -42)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -109,10 +112,34 @@ tracks/1/path = NodePath("Sprite/Bottom:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.5, 0.6500001, 0.79999995, 0.95000005, 2.1916666, 3.1916666, 3.391667, 3.5916667),
-"transitions": PackedFloat32Array(0.5, 1, 0.3, 1, 0.3, 2.5, 0.4, 0.5, 0.5, 1),
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.6500001, 0.79999995, 0.95000005, 2.2, 3.6),
+"transitions": PackedFloat32Array(0.5, 1, 0.3, 1, 0.3, 2.5, 0.4, 1),
 "update": 0,
-"values": [Vector2(0, 16), Vector2(0, 17), Vector2(0, 16), Vector2(0, 19), Vector2(0, 18), Vector2(0, 22), Vector2(0, 26), Vector2(0, 32), Vector2(0, 30), Vector2(0, 32)]
+"values": [Vector2(0, 16), Vector2(0, 17), Vector2(0, 16), Vector2(0, 19), Vector2(0, 18), Vector2(0, 22), Vector2(0, 36), Vector2(0, 40)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Top:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.65, 0.8000001, 0.9499999, 2.2, 3.6),
+"transitions": PackedFloat32Array(0.5, 1, 0.3, 1, 0.3, 2.5, 0.4, 1),
+"update": 0,
+"values": [Vector2(0, -16), Vector2(0, -17), Vector2(0, -16), Vector2(0, -19), Vector2(0, -18), Vector2(0, -22), Vector2(0, -36), Vector2(0, -42)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Bottom:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.25000003, 0.5, 0.6500001, 0.79999995, 0.95000005, 2.2, 3.6),
+"transitions": PackedFloat32Array(0.5, 1, 0.3, 1, 0.3, 2.5, 0.4, 1),
+"update": 0,
+"values": [Vector2(0, 16), Vector2(0, 17), Vector2(0, 16), Vector2(0, 19), Vector2(0, 18), Vector2(0, 22), Vector2(0, 36), Vector2(0, 40)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_c2gog"]
@@ -121,16 +148,20 @@ _data = {
 &"openning": SubResource("Animation_c1kk7")
 }
 
-[node name="DestructibleWall" type="CharacterBody2D" unique_id=2037948174]
+[node name="Wall" type="CharacterBody2D" unique_id=2037948174]
 collision_layer = 5
 collision_mask = 8
 script = ExtResource("1_56aoi")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1441553400]
-visible = false
+[node name="Top" type="CollisionShape2D" parent="." unique_id=1441553400]
+position = Vector2(0, -16)
 shape = SubResource("RectangleShape2D_56aoi")
 
-[node name="Sprite" type="Node" parent="." unique_id=305270305]
+[node name="Bottom" type="CollisionShape2D" parent="." unique_id=1597770623]
+position = Vector2(0, 16)
+shape = SubResource("RectangleShape2D_d2odj")
+
+[node name="Sprite" type="Node2D" parent="." unique_id=1009630411]
 
 [node name="Top" type="AnimatedSprite2D" parent="Sprite" unique_id=1044833369]
 position = Vector2(0, -16)
