@@ -1,61 +1,125 @@
 [gd_scene format=3 uid="uid://buf0sl1l7hrfo"]
 
 [ext_resource type="Script" uid="uid://qu3p1lahd8fp" path="res://game/objects/destructible_wall/Destructible_wall.gd" id="1_56aoi"]
-[ext_resource type="Texture2D" uid="uid://7b0lv230jqfe" path="res://assets/sprites/characters/pnjs/destructible_wall/destructible_wall.png" id="1_dhtde"]
+[ext_resource type="Texture2D" uid="uid://boqci5wntbomw" path="res://assets/sprites/characters/pnjs/destructible_wall/wall.png" id="2_u24hb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_56aoi"]
-size = Vector2(16, 80)
+size = Vector2(16, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_is2v7"]
-atlas = ExtResource("1_dhtde")
-region = Rect2(0, 0, 16, 80)
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1kk7"]
+atlas = ExtResource("2_u24hb")
+region = Rect2(16, 0, 16, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fqk8m"]
-atlas = ExtResource("1_dhtde")
-region = Rect2(16, 0, 16, 80)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_x3g33"]
-atlas = ExtResource("1_dhtde")
-region = Rect2(32, 0, 16, 80)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rp034"]
-atlas = ExtResource("1_dhtde")
-region = Rect2(48, 0, 16, 80)
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2gog"]
+atlas = ExtResource("2_u24hb")
+region = Rect2(0, 0, 16, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fqk8m"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_is2v7")
+"texture": SubResource("AtlasTexture_c1kk7")
 }],
 "loop": true,
-"name": &"idle_1",
+"name": &"activable",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_fqk8m")
+"texture": SubResource("AtlasTexture_c2gog")
 }],
 "loop": true,
-"name": &"idle_2",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_x3g33")
-}],
-"loop": true,
-"name": &"idle_3",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rp034")
-}],
-"loop": true,
-"name": &"idle_4",
+"name": &"destructible",
 "speed": 5.0
 }]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x4afo"]
+atlas = ExtResource("2_u24hb")
+region = Rect2(16, 32, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7s65"]
+atlas = ExtResource("2_u24hb")
+region = Rect2(0, 32, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6kl6h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x4afo")
+}],
+"loop": true,
+"name": &"activable",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d7s65")
+}],
+"loop": true,
+"name": &"destructible",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_u24hb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite/Top:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -16)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite/Bottom:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 16)]
+}
+
+[sub_resource type="Animation" id="Animation_c1kk7"]
+resource_name = "openning"
+length = 3.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite/Top:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.008333325, 0.25833333, 0.5083333, 0.6583333, 0.80833334, 0.9583333, 2.2, 3.2, 3.4, 3.6),
+"transitions": PackedFloat32Array(0.5, 1, 0.3, 1, 0.3, 2.5, 0.4, 0.5, 0.5, 1),
+"update": 0,
+"values": [Vector2(0, -16), Vector2(0, -17), Vector2(0, -16), Vector2(0, -19), Vector2(0, -18), Vector2(0, -22), Vector2(0, -26), Vector2(0, -30), Vector2(0, -28), Vector2(0, -30)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite/Bottom:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.6500001, 0.79999995, 0.95000005, 2.1916666, 3.1916666, 3.391667, 3.5916667),
+"transitions": PackedFloat32Array(0.5, 1, 0.3, 1, 0.3, 2.5, 0.4, 0.5, 0.5, 1),
+"update": 0,
+"values": [Vector2(0, 16), Vector2(0, 17), Vector2(0, 16), Vector2(0, 19), Vector2(0, 18), Vector2(0, 22), Vector2(0, 26), Vector2(0, 32), Vector2(0, 30), Vector2(0, 32)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c2gog"]
+_data = {
+&"RESET": SubResource("Animation_u24hb"),
+&"openning": SubResource("Animation_c1kk7")
+}
 
 [node name="DestructibleWall" type="CharacterBody2D" unique_id=2037948174]
 collision_layer = 5
@@ -66,6 +130,17 @@ script = ExtResource("1_56aoi")
 visible = false
 shape = SubResource("RectangleShape2D_56aoi")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1044833369]
+[node name="Sprite" type="Node" parent="." unique_id=305270305]
+
+[node name="Top" type="AnimatedSprite2D" parent="Sprite" unique_id=1044833369]
+position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_fqk8m")
-animation = &"idle_1"
+animation = &"destructible"
+
+[node name="Bottom" type="AnimatedSprite2D" parent="Sprite" unique_id=2091533772]
+position = Vector2(0, 16)
+sprite_frames = SubResource("SpriteFrames_6kl6h")
+animation = &"destructible"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=833234223]
+libraries/ = SubResource("AnimationLibrary_c2gog")
