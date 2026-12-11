@@ -11,11 +11,11 @@ region = Rect2(128, 16, 16, 16)
 
 [resource]
 script = ExtResource("1_cvt4h")
-id = "ceasar_s_mushroom"
 item_name = "Ceasar's Mushroom"
 icon = SubResource("AtlasTexture_sxpmm")
 category = "collectibles"
 persistent = true
 silhouette = SubResource("AtlasTexture_hjw4p")
 journal_slot = 4
+id = "ceasar_s_mushroom"
 metadata/_custom_type_script = "uid://b6wadkel4w2du"

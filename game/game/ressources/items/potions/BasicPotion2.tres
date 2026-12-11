@@ -9,7 +9,6 @@ atlas = ExtResource("1_eybn3")
 
 [resource]
 script = ExtResource("1_n5rso")
-id = "basic_potion_2"
 item_name = "Potion de soin efficace"
 description = "Tu peux neanmoins aller voir
 ./game/ui/UI.gd:38"
@@ -18,4 +17,5 @@ icon = SubResource("AtlasTexture_eybn3")
 category = "consumables"
 stakable = true
 max_stack = 10
+id = "basic_potion_2"
 metadata/_custom_type_script = "uid://b6wadkel4w2du"

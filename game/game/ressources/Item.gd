@@ -1,5 +1,5 @@
 class_name Item
-extends Resource
+extends GameResource
 
 # Caractéristiques générales
 const CATEGORY_CONSUMABLES: String = "consumables"
@@ -8,7 +8,6 @@ const CATEGORY_QUESTS: String = "quests"
 const CATEGORY_BESTIARY: String = "bestiary"
 const CATEGORY_ABILITIES: String = "abilities"
 
-@export var id: String
 @export var item_name: String
 @export_multiline var description: String
 @export_multiline var lore: String

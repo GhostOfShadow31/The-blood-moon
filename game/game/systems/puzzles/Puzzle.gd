@@ -8,7 +8,7 @@ signal solved(instant: bool)
 var is_solved: bool = false
 
 func _ready() -> void:
-	if GameData.get_state_world(_save_key(), false):
+	if GameData.get_level_state(_save_key(), false):
 		_restore_solved.call_deferred()
 	else:
 		_setup()
@@ -20,7 +20,7 @@ func _check() -> void:
 	if is_solved or not _evaluate():
 		return
 	is_solved = true
-	GameData.set_world_state(_save_key(), true)
+	GameData.set_level_state(_save_key(), true)
 	_on_solved(false)
 	print("Énimge ", puzzle_id, " résolue")
 	solved.emit(false)

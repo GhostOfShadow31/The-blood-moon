@@ -11,11 +11,11 @@ region = Rect2(112, 32, 16, 16)
 
 [resource]
 script = ExtResource("1_ww0kl")
-id = "enoki"
 item_name = "Enoki"
 icon = SubResource("AtlasTexture_kgv5m")
 category = "collectibles"
 persistent = true
 silhouette = SubResource("AtlasTexture_p2exl")
 journal_slot = 9
+id = "enoki"
 metadata/_custom_type_script = "uid://b6wadkel4w2du"

@@ -11,11 +11,11 @@ region = Rect2(96, 0, 16, 16)
 
 [resource]
 script = ExtResource("1_hwjf3")
-id = "honey_agaric"
 item_name = "Honey Agaric"
 icon = SubResource("AtlasTexture_50f6l")
 category = "collectibles"
 persistent = true
 silhouette = SubResource("AtlasTexture_5frd8")
 journal_slot = 13
+id = "honey_agaric"
 metadata/_custom_type_script = "uid://b6wadkel4w2du"

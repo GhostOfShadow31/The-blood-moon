@@ -9,7 +9,6 @@ atlas = ExtResource("1_j7keb")
 
 [resource]
 script = ExtResource("1_vn8oe")
-id = "basic_potion"
 item_name = "Potion de soin"
 description = "Salut. Si tu vois ca, les potions ne font rien."
 lore = "Tous ce qui est enregistre dans ce journal est fictif."
@@ -17,4 +16,5 @@ icon = SubResource("AtlasTexture_x82e7")
 category = "consumables"
 stakable = true
 max_stack = 10
+id = "basic_potion"
 metadata/_custom_type_script = "uid://b6wadkel4w2du"

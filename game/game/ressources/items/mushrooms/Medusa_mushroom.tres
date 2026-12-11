@@ -11,11 +11,11 @@ region = Rect2(176, 48, 16, 16)
 
 [resource]
 script = ExtResource("1_xdwpe")
-id = "medusa_mushroom"
 item_name = "Medusa Mushroom"
 icon = SubResource("AtlasTexture_refjs")
 category = "collectibles"
 persistent = true
 silhouette = SubResource("AtlasTexture_fkerb")
 journal_slot = 20
+id = "medusa_mushroom"
 metadata/_custom_type_script = "uid://b6wadkel4w2du"

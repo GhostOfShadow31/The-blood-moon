@@ -1,7 +1,12 @@
 class_name Level
 extends Node
 
+var level_id: StringName
 var rooms: Array[Dictionary]
+
+# Ajouter le niveau à GameData
+func _init() -> void:
+	assert(false, "Must be implemented")
 
 # Définit la limite d'une caméra dans un niveau
 func get_camera_bounds() -> Rect2:

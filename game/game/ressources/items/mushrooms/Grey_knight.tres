@@ -11,11 +11,11 @@ region = Rect2(96, 32, 16, 16)
 
 [resource]
 script = ExtResource("1_lkev6")
-id = "grey_knight"
 item_name = "Grey Knight"
 icon = SubResource("AtlasTexture_o0ayt")
 category = "collectibles"
 persistent = true
 silhouette = SubResource("AtlasTexture_3bpuk")
 journal_slot = 12
+id = "grey_knight"
 metadata/_custom_type_script = "uid://b6wadkel4w2du"

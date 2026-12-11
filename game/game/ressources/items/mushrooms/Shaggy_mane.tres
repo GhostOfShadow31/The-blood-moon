@@ -11,11 +11,11 @@ region = Rect2(112, 64, 16, 16)
 
 [resource]
 script = ExtResource("1_davev")
-id = "shaggy_mane"
 item_name = "Shaggy Mane"
 icon = SubResource("AtlasTexture_cn3ii")
 category = "collectibles"
 persistent = true
 silhouette = SubResource("AtlasTexture_syn6c")
 journal_slot = 25
+id = "shaggy_mane"
 metadata/_custom_type_script = "uid://b6wadkel4w2du"

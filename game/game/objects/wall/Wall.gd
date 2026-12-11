@@ -27,7 +27,7 @@ func _ready() -> void:
 	
 	if type_wall == TypeWall.ACTIVABLE:
 		puzzle.solved.connect(_on_puzzle_solved)
-	elif GameData.get_state_world(_save_key(), false):
+	elif GameData.get_level_state(_save_key(), false):
 		health = 0
 		_open(true)
 
@@ -49,11 +49,12 @@ func is_dead() -> bool:
 	return health <= 0
 
 func die():
-	GameData.set_world_state(_save_key(), true)
+	GameData.set_level_state(_save_key(), true)
 	_open(false)
 
 func _on_puzzle_solved(instant: bool) -> void:
 	health = 0
+	GameData.set_level_state(_save_key(), true) 
 	_open(instant)
 
 func _open(instant: bool) -> void:

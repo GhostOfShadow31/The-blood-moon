@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_6mqai")
-id = "dash"
 abilitiy_name = "Dash"
 description = "Le joueur ne possede pas les capacites visible sur cet ecran."
+id = &"dash"
 metadata/_custom_type_script = "uid://c23yss2k8x8cc"

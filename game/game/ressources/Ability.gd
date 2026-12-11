@@ -1,6 +1,5 @@
 class_name Ability
-extends Resource
+extends GameResource
 
-@export var id: String
 @export var abilitiy_name: String
 @export_multiline var description: String

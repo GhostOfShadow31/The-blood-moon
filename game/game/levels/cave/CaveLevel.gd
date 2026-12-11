@@ -1,8 +1,10 @@
 extends Level
 
-const MAP_ID: String = "cave"
-
 @onready var map: Node2D = $CaveMap
+
+func _init() -> void:
+	level_id = "cave"
+	GameData.set_current_level(level_id)
 
 func _ready() -> void:
 	for room in map.rooms:

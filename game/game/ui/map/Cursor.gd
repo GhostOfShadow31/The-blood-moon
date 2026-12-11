@@ -108,7 +108,7 @@ func handle_cursor_interaction() -> void:
 
 # Supprime un marqueur plaçable
 func delete_marker() -> void:
-	GameData.remove_marker(target_marker, Game_data.MAPS.CAVE)
+	GameData.remove_level_marker(target_marker)
 	target_marker.free()
 	target_marker = null
 	map_ui.refresh_markers_list()
@@ -130,4 +130,4 @@ func handle_placing_marker() -> void:
 		
 		map_ui.refresh_markers_list()
 		
-		GameData.add_marker(current_placeablemarker, Game_data.MAPS.CAVE)
+		GameData.add_level_marker(current_placeablemarker)

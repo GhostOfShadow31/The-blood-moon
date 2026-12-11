@@ -11,11 +11,11 @@ region = Rect2(160, 16, 16, 16)
 
 [resource]
 script = ExtResource("1_1153n")
-id = "chanterelle"
 item_name = "Chanterelle"
 icon = SubResource("AtlasTexture_bufaj")
 category = "collectibles"
 persistent = true
 silhouette = SubResource("AtlasTexture_ya846")
 journal_slot = 6
+id = "chanterelle"
 metadata/_custom_type_script = "uid://b6wadkel4w2du"

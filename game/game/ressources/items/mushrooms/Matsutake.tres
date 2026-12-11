@@ -11,11 +11,11 @@ region = Rect2(144, 32, 16, 16)
 
 [resource]
 script = ExtResource("1_lraiu")
-id = "matsutake"
 item_name = "Matsutake"
 icon = SubResource("AtlasTexture_e8ujb")
 category = "collectibles"
 persistent = true
 silhouette = SubResource("AtlasTexture_mmrkr")
 journal_slot = 19
+id = "matsutake"
 metadata/_custom_type_script = "uid://b6wadkel4w2du"

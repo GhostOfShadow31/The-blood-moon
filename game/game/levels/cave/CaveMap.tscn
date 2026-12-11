@@ -1322,7 +1322,7 @@ texture = SubResource("GradientTexture2D_sfppx")
 [node name="Spawn" type="Node2D" parent="Markers" unique_id=1139955426]
 
 [node name="Default" type="Marker2D" parent="Markers/Spawn" unique_id=1077837434]
-position = Vector2(1470, 596)
+position = Vector2(1197, 1625)
 
 [node name="SpawnPoint_01" type="Marker2D" parent="Markers/Spawn" unique_id=999550475]
 position = Vector2(1122, 0)

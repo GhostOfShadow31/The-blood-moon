@@ -11,11 +11,11 @@ region = Rect2(112, 0, 16, 16)
 
 [resource]
 script = ExtResource("1_ssv60")
-id = "saffron_milkcap"
 item_name = "Saffron MilkCap"
 icon = SubResource("AtlasTexture_kk6xr")
 category = "collectibles"
 persistent = true
 silhouette = SubResource("AtlasTexture_ujmlw")
 journal_slot = 24
+id = "saffron_milkcap"
 metadata/_custom_type_script = "uid://b6wadkel4w2du"

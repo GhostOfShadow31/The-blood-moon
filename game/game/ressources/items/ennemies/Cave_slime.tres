@@ -11,7 +11,6 @@ region = Rect2(0, 96, 32, 32)
 
 [resource]
 script = ExtResource("1_nfeu5")
-id = "cave_slime"
 item_name = "Cave Slime"
 description = "Je n'ai prevu qu'un seul ennemi pour l'instant."
 lore = "Si tu as des idees, hesite pas. "
@@ -20,4 +19,5 @@ category = "bestiary"
 persistent = true
 silhouette = SubResource("AtlasTexture_uaxhh")
 journal_slot = 1
+id = &"cave_slime"
 metadata/_custom_type_script = "uid://b6wadkel4w2du"
