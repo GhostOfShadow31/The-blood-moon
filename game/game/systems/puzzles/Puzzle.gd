@@ -22,7 +22,6 @@ func _check() -> void:
 	is_solved = true
 	GameData.set_level_state(_save_key(), true)
 	_on_solved(false)
-	print("Énimge ", puzzle_id, " résolue")
 	solved.emit(false)
 
 func _restore_solved() -> void:

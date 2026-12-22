@@ -59,6 +59,7 @@ animations = [{
 }]
 
 [sub_resource type="Gradient" id="Gradient_5vini"]
+offsets = PackedFloat32Array(0, 0.74857146)
 colors = PackedColorArray(0.54509807, 0.42745098, 0.6117647, 1, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_r1p70"]

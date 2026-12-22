@@ -19,7 +19,6 @@ func show_all() -> void:
 
 # Ajouter un niveau
 func set_current_level(level: String) -> void:
-	print("called with: '%s'" % level)
 	current_level = level
 	if not data["levels"].has(level):
 		data["levels"][level] = {"state": {}, "rooms": [], "markers": []}
