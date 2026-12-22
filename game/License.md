@@ -9,7 +9,6 @@ Ce document répertorie les ressources externes utilisées dans **The Blood Moon
 | Héro | / | / | CCO | [Lien](https://craftpix.net/freebies/free-swordsman-1-3-level-pixel-top-down-sprite-character-pack/) |
 | Potions | / | Alex | CC BY 4.0 | [Lien vers license](https://creativecommons.org/licenses/by/4.0/) |
 | Textures Grotte | Minimalist Cave Tileset & Slime! | Odiurd | CC BY 4.0 (d) | [Lien](https://odiurd.itch.io/tileset) |
-| Piques | Spikes | Omniclause | CCO | [Lien](https://omniclause.itch.io/spikes) |
 | Torches | Pixelart Torches | PixLeroy | CCO | [Lien](https://pixleroy.itch.io/pixel-torches) |
 | Journal | BookStyles | Crusenho | CC BY 4.0 | [Lien](https://crusenho.itch.io/complete-ui-book-styles-pack) |
 
@@ -18,6 +17,7 @@ Ce document répertorie les ressources externes utilisées dans **The Blood Moon
 | Outil | Utilisation |
 |---|---|
 | ChatGPT | Conseil en tous genre |
+| Claude | Conseil en tous genre |
 
 ## Notes
 
