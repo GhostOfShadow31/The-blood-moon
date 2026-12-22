@@ -1,47 +1,58 @@
 extends Interactable
 
-const SHINIEST: float = 0.05
-const DARKEST: float = 0.0
-const DURATION: float = 5.0
-
-@onready var halo: PointLight2D = $Halo
-@onready var gradient: Gradient = $Halo.texture.gradient
-@onready var top_pivot: Node2D = $TopPivot
-@onready var sprite_top: Sprite2D = $TopPivot/Top
+const FADE_DURATION: float = 1.2
 
 var has_interacted: bool = false
-var tween_loop = create_tween().set_loops()
+
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var light: PointLight2D = $PointLight2D
+@onready var dust: CPUParticles2D = $CPUParticles2D
 
 @export var loot: Dictionary[Item, int] = {}
+@export var loot_id: String # ex. "01", unique par loot
 
+# Restaure l'état sauvegardé sans rejouer k'animation
 func _ready() -> void:
 	super()
-	tween_loop.tween_method(set_gradient_offset, DARKEST, SHINIEST, DURATION)
-	tween_loop.tween_method(set_gradient_offset, SHINIEST, DARKEST, DURATION)
+	assert(loot_id != "", "Le loot %s n'a pas de loot_id" % name)
+	has_interacted = GameData.get_level_state(_save_key(), false)
+	if has_interacted:
+		_apply_opened_state()
+	else:
+		sprite.play("default")
 
-func set_gradient_offset(value: float) -> void:
-	var offsets: PackedFloat32Array= gradient.offsets
-	offsets[1] = value
-	gradient.offsets = offsets
-
-func set_gradient_color(value: Color) -> void:
-	var colors: PackedColorArray= gradient.colors
-	colors[1] = value
-	gradient.colors = colors
-
+# Ouvre la cache : sauvegarde, récompense, puis effets
 func interact() -> void:
 	if not can_interact(): return
 	has_interacted = true
-	
-	var tween = create_tween()
-	tween.parallel().tween_property(halo, "energy", 0.0, 0.5)
-	tween.parallel().tween_property(sprite_top, "position", Vector2(0.0, -5.5), 1.5)
-	tween.tween_interval(0.25)
-	tween.tween_property(top_pivot, "rotation", deg_to_rad(-45.0), 0.75).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	
-	for item in loot:
+	GameData.set_level_state(_save_key(), true)
+	_give_loot()
+	sprite.play("looted")
+	_play_open_effect()
+
+# Indique si la cache êut encore être ouverte
+func can_interact() -> bool:
+	return not has_interacted
+
+# CLé de sauvegarde de cette cache dans l'état du niveau
+func _save_key() -> String:
+	return "loot/" + loot_id
+
+# Donne les objets au joueur et affiche le popup
+func _give_loot() -> void:
+	for item: Item in loot:
 		GameData.add_consumable(item, loot[item])
 	UI.get_feedback(loot)
 
-func can_interact() -> bool:
-	return not has_interacted
+# Applique directement l'état final : sprite ouvert, lumière éteinte
+func _apply_opened_state() -> void:
+	sprite.play("looted")
+	light.energy = 0.0
+	light.visible = false
+
+# Éteint la lumière,progressivement et lance la poussière
+func _play_open_effect() -> void:
+	dust.emitting = true
+	var tween: Tween = create_tween()
+	tween.tween_property(light, "energy", 0.0, FADE_DURATION)
+	tween.tween_callback(func() -> void: light.visible = false)

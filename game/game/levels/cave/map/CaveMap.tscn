@@ -240,12 +240,31 @@ wall_id = "16"
 
 [node name="Loots" type="Node2D" parent="Objects" unique_id=1596952496]
 
-[node name="Loot" parent="Objects/Loots" unique_id=1710938643 instance=ExtResource("13_4fjvv")]
-position = Vector2(608, 1691)
+[node name="Loot_1" parent="Objects/Loots" unique_id=1710938643 instance=ExtResource("13_4fjvv")]
+position = Vector2(584, 1688)
 loot = Dictionary[ExtResource("14_ac8h0"), int]({
 ExtResource("15_65gun"): 2,
 ExtResource("16_q0j37"): 1
 })
+loot_id = "01"
+
+[node name="Loot_2" parent="Objects/Loots" unique_id=1444827062 instance=ExtResource("13_4fjvv")]
+position = Vector2(920, 1400)
+loot_id = "02"
+
+[node name="Loot_3" parent="Objects/Loots" unique_id=1510297110 instance=ExtResource("13_4fjvv")]
+position = Vector2(1544, 1016)
+loot_id = "03"
+
+[node name="Loot_4" parent="Objects/Loots" unique_id=1948784807 instance=ExtResource("13_4fjvv")]
+position = Vector2(1912, 392)
+rotation = 3.1415927
+loot_id = "04"
+
+[node name="Loot_5" parent="Objects/Loots" unique_id=516799763 instance=ExtResource("13_4fjvv")]
+position = Vector2(264, 776)
+rotation = 3.1415927
+loot_id = "05"
 
 [node name="Decor" type="Node2D" parent="Objects" unique_id=304452681]
 
@@ -368,7 +387,7 @@ texture = SubResource("GradientTexture2D_sfppx")
 [node name="Spawn" type="Node2D" parent="Markers" unique_id=1139955426]
 
 [node name="Default" type="Marker2D" parent="Markers/Spawn" unique_id=1077837434]
-position = Vector2(1192, 1623)
+position = Vector2(677, 1666)
 
 [node name="SpawnPoint_01" type="Marker2D" parent="Markers/Spawn" unique_id=999550475]
 position = Vector2(1122, 0)

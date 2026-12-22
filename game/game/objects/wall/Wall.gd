@@ -11,7 +11,7 @@ const type_wall_animation_name: Dictionary[TypeWall, String] = {
 @export var hit_direction: HitDirection
 @export var max_health: int = 3
 @export var type_wall: TypeWall
-@export var wall_id: String # ex. "cave/wall/01", unique par mur
+@export var wall_id: String # ex. "01", unique par mur
 @export var puzzle: Puzzle # Utilisé seulement en mode ACTIVABLE
 
 var health: int
