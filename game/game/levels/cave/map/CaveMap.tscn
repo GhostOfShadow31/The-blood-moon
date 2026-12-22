@@ -1,0 +1,446 @@
+[gd_scene format=3 uid="uid://d2klsnkc42u7k"]
+
+[ext_resource type="Script" uid="uid://boi7yf3mhylq4" path="res://game/levels/cave/map/CaveMap.gd" id="1_uylaq"]
+[ext_resource type="PackedScene" uid="uid://c5ehy7bfckbe8" path="res://game/levels/cave/decor/CaveDecor.tscn" id="4_71wv1"]
+[ext_resource type="Texture2D" uid="uid://bilkggrq4cep5" path="res://assets/levels/cave/lights/sortie.tres" id="4_uylaq"]
+[ext_resource type="Texture2D" uid="uid://c5knsso8swdbr" path="res://assets/levels/cave/lights/torchlight.tres" id="7_vd7jv"]
+[ext_resource type="PackedScene" uid="uid://btr12l074e5d7" path="res://game/objects/dead_slime/Dead_slime.tscn" id="10_y71it"]
+[ext_resource type="PackedScene" uid="uid://b0cxh4r73jyau" path="res://game/entities/cave_slime/Cave_slime.tscn" id="11_7r60c"]
+[ext_resource type="PackedScene" uid="uid://buf0sl1l7hrfo" path="res://game/objects/wall/Wall.tscn" id="12_qr2qm"]
+[ext_resource type="PackedScene" uid="uid://dbkhqt0txrnwb" path="res://game/objects/loot/Loot.tscn" id="13_4fjvv"]
+[ext_resource type="Script" uid="uid://b6wadkel4w2du" path="res://game/ressources/Item.gd" id="14_ac8h0"]
+[ext_resource type="Resource" uid="uid://cf6xu7mr31flq" path="res://game/ressources/items/potions/BasicPotion.tres" id="15_65gun"]
+[ext_resource type="Resource" uid="uid://daav6jfnu0d3x" path="res://game/ressources/items/potions/BasicPotion2.tres" id="16_q0j37"]
+[ext_resource type="PackedScene" uid="uid://brqr2w4imkrhy" path="res://game/objects/puzzle_element/crystal/CrystalElement.tscn" id="17_65gun"]
+[ext_resource type="Script" uid="uid://bpbhw4v8u256d" path="res://game/systems/puzzles/SequencePuzzle.gd" id="17_q0j37"]
+[ext_resource type="PackedScene" uid="uid://by4w4ud610phb" path="res://game/objects/engraving/Engraving.tscn" id="19_5l6oy"]
+[ext_resource type="Script" uid="uid://dpu4tcj4jtoge" path="res://game/systems/puzzles/ReversePuzzle.gd" id="20_l76rq"]
+[ext_resource type="PackedScene" uid="uid://c4vr27ue3dw66" path="res://game/objects/puzzle_element/dolmen/DolmenElement.tscn" id="20_uu0wc"]
+[ext_resource type="Resource" uid="uid://bm1nk60chf4mr" path="res://ressources/dialogues/cave_engraving_02.tres" id="22_nvio8"]
+[ext_resource type="Script" uid="uid://daijpry6r7rgk" path="res://game/systems/puzzles/BeamPuzzle.gd" id="23_m7sae"]
+[ext_resource type="PackedScene" uid="uid://b84umfx0hvtae" path="res://game/objects/puzzle_element/mirror/MirrorElement.tscn" id="24_c4v7m"]
+[ext_resource type="PackedScene" uid="uid://ck84jelfctu2w" path="res://game/objects/puzzle_element/mirror/TriggerElement.tscn" id="25_m7sae"]
+[ext_resource type="Resource" uid="uid://bnk3n7hts1x0o" path="res://ressources/dialogues/cave_engraving_03.tres" id="26_c4v7m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m7sae"]
+
+[sub_resource type="Gradient" id="Gradient_c4v7m"]
+offsets = PackedFloat32Array(0.12571429, 0.46857142)
+colors = PackedColorArray(0.7176471, 0.60784316, 0.78039217, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sfppx"]
+gradient = SubResource("Gradient_c4v7m")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="CaveMap" type="Node2D" unique_id=569437122]
+script = ExtResource("1_uylaq")
+
+[node name="Environment" type="Node" parent="." unique_id=1715571931]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="Environment" unique_id=1228146367]
+color = Color(0.24705882, 0.21176471, 0.32941177, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Environment" unique_id=69328701]
+z_index = -1
+custom_minimum_size = Vector2(976, 576)
+offset_right = 2000.0
+offset_bottom = 1712.0
+color = Color(0.0399, 0.0399, 0.07, 1)
+
+[node name="Lights" type="Node2D" parent="Environment" unique_id=1078422094]
+
+[node name="Exit" type="PointLight2D" parent="Environment/Lights" unique_id=1934652324]
+position = Vector2(1123, 1)
+scale = Vector2(8, 8)
+energy = 0.5
+texture = ExtResource("4_uylaq")
+
+[node name="Torchlight_01" type="PointLight2D" parent="Environment/Lights" unique_id=893967890]
+position = Vector2(1207, 1577)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("7_vd7jv")
+
+[node name="Torchlight_02" type="PointLight2D" parent="Environment/Lights" unique_id=291940878]
+position = Vector2(615.00006, 1529)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("7_vd7jv")
+
+[node name="Torchlight_03" type="PointLight2D" parent="Environment/Lights" unique_id=825060587]
+position = Vector2(327, 1241.0001)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("7_vd7jv")
+
+[node name="Torchlight_04" type="PointLight2D" parent="Environment/Lights" unique_id=212076984]
+position = Vector2(902.99994, 1193)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("7_vd7jv")
+
+[node name="Torchlight_05" type="PointLight2D" parent="Environment/Lights" unique_id=225732909]
+position = Vector2(1239, 825.00006)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("7_vd7jv")
+
+[node name="Torchlight_06" type="PointLight2D" parent="Environment/Lights" unique_id=1876223453]
+position = Vector2(887, 681.00006)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("7_vd7jv")
+
+[node name="Torchlight_07" type="PointLight2D" parent="Environment/Lights" unique_id=1861925233]
+position = Vector2(1527, 1561.0001)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("7_vd7jv")
+
+[node name="Torchlight_08" type="PointLight2D" parent="Environment/Lights" unique_id=865320062]
+position = Vector2(1815.0001, 857)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("7_vd7jv")
+
+[node name="Torchlight_09" type="PointLight2D" parent="Environment/Lights" unique_id=928101796]
+position = Vector2(1383.0001, 601.00006)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("7_vd7jv")
+
+[node name="Torchlight_10" type="PointLight2D" parent="Environment/Lights" unique_id=2036171996]
+position = Vector2(471, 1001.00006)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("7_vd7jv")
+
+[node name="Torchlight_11" type="PointLight2D" parent="Environment/Lights" unique_id=228179300]
+position = Vector2(119, 521)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("7_vd7jv")
+
+[node name="CaveDecor" parent="Environment" unique_id=1562489125 instance=ExtResource("4_71wv1")]
+
+[node name="Entities" type="Node" parent="." unique_id=763739092]
+
+[node name="Enemies" type="Node2D" parent="Entities" unique_id=924835110]
+
+[node name="CaveSlime_01" parent="Entities/Enemies" unique_id=1655714619 instance=ExtResource("11_7r60c")]
+position = Vector2(1129, 1307)
+
+[node name="CaveSlime_02" parent="Entities/Enemies" unique_id=823726666 instance=ExtResource("11_7r60c")]
+position = Vector2(1033, 1419)
+
+[node name="CaveSlime_03" parent="Entities/Enemies" unique_id=121415351 instance=ExtResource("11_7r60c")]
+position = Vector2(1784, 1355)
+
+[node name="CaveSlime_04" parent="Entities/Enemies" unique_id=1630570496 instance=ExtResource("11_7r60c")]
+position = Vector2(313, 635)
+
+[node name="CaveSlime_05" parent="Entities/Enemies" unique_id=563431169 instance=ExtResource("11_7r60c")]
+position = Vector2(312, 539)
+
+[node name="CaveSlime_06" parent="Entities/Enemies" unique_id=1552822050 instance=ExtResource("11_7r60c")]
+position = Vector2(488, 539)
+
+[node name="CaveSlime_07" parent="Entities/Enemies" unique_id=1436681362 instance=ExtResource("11_7r60c")]
+position = Vector2(489, 635)
+
+[node name="Objects" type="Node" parent="." unique_id=963246101]
+
+[node name="Walls" type="Node2D" parent="Objects" unique_id=2023990136]
+
+[node name="Wall_01" parent="Objects/Walls" unique_id=2037948174 instance=ExtResource("12_qr2qm")]
+position = Vector2(872, 1241)
+wall_id = "01"
+
+[node name="Wall_02" parent="Objects/Walls" unique_id=2039545339 instance=ExtResource("12_qr2qm")]
+position = Vector2(1240, 1336)
+rotation = 1.5707964
+hit_direction = 2
+wall_id = "02"
+
+[node name="Wall_03" parent="Objects/Walls" unique_id=780593514 instance=ExtResource("12_qr2qm")]
+position = Vector2(1240, 1432)
+rotation = 1.5707964
+hit_direction = 2
+wall_id = "03"
+
+[node name="Wall_04" parent="Objects/Walls" unique_id=347476832 instance=ExtResource("12_qr2qm")]
+position = Vector2(1288, 1481)
+wall_id = "04"
+
+[node name="Wall_05" parent="Objects/Walls" unique_id=1660154719 node_paths=PackedStringArray("puzzle") instance=ExtResource("12_qr2qm")]
+position = Vector2(1688, 1576)
+type_wall = 1
+wall_id = "05"
+puzzle = NodePath("../../../Puzzles/Dolmens/ReversePuzzle")
+
+[node name="Wall_06" parent="Objects/Walls" unique_id=294996348 instance=ExtResource("12_qr2qm")]
+position = Vector2(1544, 856)
+rotation = -3.1415925
+hit_direction = 1
+wall_id = "06"
+
+[node name="Wall_07" parent="Objects/Walls" unique_id=1178133237 instance=ExtResource("12_qr2qm")]
+position = Vector2(1720, 520)
+rotation = -3.1415925
+hit_direction = 1
+wall_id = "07"
+
+[node name="Wall_08" parent="Objects/Walls" unique_id=794499174 instance=ExtResource("12_qr2qm")]
+position = Vector2(1528, 184)
+rotation = -3.1415925
+hit_direction = 1
+wall_id = "08"
+
+[node name="Wall_09" parent="Objects/Walls" unique_id=369147053 node_paths=PackedStringArray("puzzle") instance=ExtResource("12_qr2qm")]
+position = Vector2(1336, 408)
+rotation = -1.5707964
+hit_direction = 3
+type_wall = 1
+wall_id = "09"
+puzzle = NodePath("../../../Puzzles/Mirrors/BeamPuzzle")
+
+[node name="Wall_10" parent="Objects/Walls" unique_id=2083078268 node_paths=PackedStringArray("puzzle") instance=ExtResource("12_qr2qm")]
+position = Vector2(1192, 568)
+rotation = -3.1415925
+hit_direction = 1
+type_wall = 1
+wall_id = "10"
+puzzle = NodePath("../../../Puzzles/Mirrors/BeamPuzzle")
+
+[node name="Wall_11" parent="Objects/Walls" unique_id=102656935 instance=ExtResource("12_qr2qm")]
+position = Vector2(744, 568)
+wall_id = "11"
+
+[node name="Wall_12" parent="Objects/Walls" unique_id=298728644 instance=ExtResource("12_qr2qm")]
+position = Vector2(696, 232)
+wall_id = "12"
+
+[node name="Wall_13" parent="Objects/Walls" unique_id=1706447312 node_paths=PackedStringArray("puzzle") instance=ExtResource("12_qr2qm")]
+position = Vector2(856, 472)
+rotation = -1.5707964
+hit_direction = 3
+type_wall = 1
+wall_id = "13"
+puzzle = NodePath("../../../Puzzles/Crystals/SequencePuzzle")
+
+[node name="Wall_14" parent="Objects/Walls" unique_id=725727399 instance=ExtResource("12_qr2qm")]
+position = Vector2(280, 1160)
+rotation = 1.5707964
+hit_direction = 2
+wall_id = "14"
+
+[node name="Wall_15" parent="Objects/Walls" unique_id=397348394 node_paths=PackedStringArray("puzzle") instance=ExtResource("12_qr2qm")]
+position = Vector2(616, 808)
+rotation = -3.1415925
+hit_direction = 1
+type_wall = 1
+wall_id = "15"
+puzzle = NodePath("../../../Puzzles/Crystals/SequencePuzzle")
+
+[node name="Wall_16" parent="Objects/Walls" unique_id=1011565349 instance=ExtResource("12_qr2qm")]
+position = Vector2(952, 1032)
+rotation = 1.5707964
+hit_direction = 2
+wall_id = "16"
+
+[node name="Loots" type="Node2D" parent="Objects" unique_id=1596952496]
+
+[node name="Loot" parent="Objects/Loots" unique_id=1710938643 instance=ExtResource("13_4fjvv")]
+position = Vector2(608, 1691)
+loot = Dictionary[ExtResource("14_ac8h0"), int]({
+ExtResource("15_65gun"): 2,
+ExtResource("16_q0j37"): 1
+})
+
+[node name="Decor" type="Node2D" parent="Objects" unique_id=304452681]
+
+[node name="DeadSlime" parent="Objects/Decor" unique_id=1471190440 instance=ExtResource("10_y71it")]
+position = Vector2(536, 1371)
+
+[node name="Puzzles" type="Node" parent="." unique_id=1951318986]
+
+[node name="Crystals" type="Node" parent="Puzzles" unique_id=2096660507]
+
+[node name="SequencePuzzle" type="Node" parent="Puzzles/Crystals" unique_id=110057921 node_paths=PackedStringArray("elements")]
+script = ExtResource("17_q0j37")
+elements = [NodePath("../Crystal_1"), NodePath("../Crystal_2"), NodePath("../Crystal_3"), NodePath("../Crystal_4")]
+puzzle_id = "cave_01"
+
+[node name="Crystal_1" parent="Puzzles/Crystals" unique_id=56928286 instance=ExtResource("17_65gun")]
+position = Vector2(901, 836)
+rotation = -3.1415925
+energy_off = 0.0
+
+[node name="Crystal_2" parent="Puzzles/Crystals" unique_id=293600985 instance=ExtResource("17_65gun")]
+position = Vector2(956, 678)
+rotation = -1.5707964
+shape = 1
+energy_off = 0.0
+
+[node name="Crystal_3" parent="Puzzles/Crystals" unique_id=544434284 instance=ExtResource("17_65gun")]
+position = Vector2(790, 764)
+shape = 2
+energy_off = 0.0
+
+[node name="Crystal_4" parent="Puzzles/Crystals" unique_id=2018068698 instance=ExtResource("17_65gun")]
+position = Vector2(811, 604)
+shape = 3
+energy_off = 0.0
+
+[node name="Engraving" parent="Puzzles/Crystals" unique_id=1438073917 instance=ExtResource("19_5l6oy")]
+position = Vector2(1050, 618)
+
+[node name="Dolmens" type="Node" parent="Puzzles" unique_id=1272730727]
+
+[node name="ReversePuzzle" type="Node" parent="Puzzles/Dolmens" unique_id=1930306821 node_paths=PackedStringArray("elements")]
+script = ExtResource("20_l76rq")
+elements = [NodePath("../Dolmen_1"), NodePath("../Dolmen_2"), NodePath("../Dolmen_3"), NodePath("../Dolmen_4")]
+puzzle_id = "cave_02"
+
+[node name="Dolmen_1" parent="Puzzles/Dolmens" unique_id=1332245652 instance=ExtResource("20_uu0wc")]
+position = Vector2(1577, 1536)
+
+[node name="Dolmen_2" parent="Puzzles/Dolmens" unique_id=1274824115 instance=ExtResource("20_uu0wc")]
+position = Vector2(1465, 1584)
+
+[node name="Dolmen_3" parent="Puzzles/Dolmens" unique_id=932803376 instance=ExtResource("20_uu0wc")]
+position = Vector2(1447, 1472)
+
+[node name="Dolmen_4" parent="Puzzles/Dolmens" unique_id=2003274109 instance=ExtResource("20_uu0wc")]
+position = Vector2(1627, 1456)
+
+[node name="Engraving" parent="Puzzles/Dolmens" unique_id=1835026184 instance=ExtResource("19_5l6oy")]
+position = Vector2(1528, 1517)
+dialogue = ExtResource("22_nvio8")
+
+[node name="Mirrors" type="Node" parent="Puzzles" unique_id=1918437013]
+
+[node name="BeamPuzzle" type="Node" parent="Puzzles/Mirrors" unique_id=1912679683 node_paths=PackedStringArray("mirrors", "trigger", "source", "target", "beam_line", "target_light")]
+script = ExtResource("23_m7sae")
+mirrors = [NodePath("../MirrorElement_1"), NodePath("../MirrorElement_2"), NodePath("../MirrorElement_3"), NodePath("../MirrorElement_4")]
+trigger = NodePath("../Trigger")
+source = NodePath("../Source")
+target = NodePath("../Target")
+beam_line = NodePath("../BeamLine")
+beam_mask = 33
+target_light = NodePath("../TargetLight")
+puzzle_id = "cave_03"
+
+[node name="MirrorElement_1" parent="Puzzles/Mirrors" unique_id=1380066120 instance=ExtResource("24_c4v7m")]
+position = Vector2(1576, 560)
+
+[node name="MirrorElement_2" parent="Puzzles/Mirrors" unique_id=720042220 instance=ExtResource("24_c4v7m")]
+position = Vector2(1384, 560)
+
+[node name="MirrorElement_3" parent="Puzzles/Mirrors" unique_id=1627443386 instance=ExtResource("24_c4v7m")]
+position = Vector2(1384, 496)
+
+[node name="MirrorElement_4" parent="Puzzles/Mirrors" unique_id=1597723016 instance=ExtResource("24_c4v7m")]
+position = Vector2(1496.0001, 496.00006)
+
+[node name="Trigger" parent="Puzzles/Mirrors" unique_id=594143928 instance=ExtResource("25_m7sae")]
+z_index = 11
+position = Vector2(1456, 625)
+
+[node name="Source" type="Marker2D" parent="Puzzles/Mirrors" unique_id=10366266]
+position = Vector2(1576, 368)
+
+[node name="Target" type="StaticBody2D" parent="Puzzles/Mirrors" unique_id=1402904754]
+position = Vector2(1495, 649)
+collision_layer = 32
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puzzles/Mirrors/Target" unique_id=56671525]
+shape = SubResource("RectangleShape2D_m7sae")
+
+[node name="BeamLine" type="Line2D" parent="Puzzles/Mirrors" unique_id=1825864076]
+z_index = 100
+points = PackedVector2Array(1576, 368)
+width = 6.0
+default_color = Color(0.71708, 0.6083999, 0.78, 1)
+
+[node name="Engraving" parent="Puzzles/Mirrors" unique_id=1497684086 instance=ExtResource("19_5l6oy")]
+position = Vector2(1432, 590)
+dialogue = ExtResource("26_c4v7m")
+
+[node name="TargetLight" type="PointLight2D" parent="Puzzles/Mirrors" unique_id=536503837]
+position = Vector2(1496, 637)
+energy = 0.0
+texture = SubResource("GradientTexture2D_sfppx")
+
+[node name="Markers" type="Node" parent="." unique_id=364397626]
+
+[node name="Spawn" type="Node2D" parent="Markers" unique_id=1139955426]
+
+[node name="Default" type="Marker2D" parent="Markers/Spawn" unique_id=1077837434]
+position = Vector2(1154, 233)
+
+[node name="SpawnPoint_01" type="Marker2D" parent="Markers/Spawn" unique_id=999550475]
+position = Vector2(1122, 0)
+
+[node name="Recovery" type="Node2D" parent="Markers" unique_id=1963799384]
+visible = false
+
+[node name="RecoveryPoint_01" type="Marker2D" parent="Markers/Recovery" unique_id=516770975]
+position = Vector2(904, 1600)
+
+[node name="RecoveryPoint_02" type="Marker2D" parent="Markers/Recovery" unique_id=1905942893]
+position = Vector2(911, 1264)
+
+[node name="RecoveryPoint_03" type="Marker2D" parent="Markers/Recovery" unique_id=833434703]
+position = Vector2(1200, 1296)
+
+[node name="RecoveryPoint_04" type="Marker2D" parent="Markers/Recovery" unique_id=401018919]
+position = Vector2(1338, 992)
+
+[node name="RecoveryPoint_05" type="Marker2D" parent="Markers/Recovery" unique_id=1183757731]
+position = Vector2(1194, 912)
+
+[node name="RecoveryPoint_06" type="Marker2D" parent="Markers/Recovery" unique_id=1047037435]
+position = Vector2(1115, 880)
+
+[node name="RecoveryPoint_07" type="Marker2D" parent="Markers/Recovery" unique_id=1075566515]
+position = Vector2(1585, 1344)
+
+[node name="RecoveryPoint_08" type="Marker2D" parent="Markers/Recovery" unique_id=1332883910]
+position = Vector2(1617, 1184)
+
+[node name="RecoveryPoint_09" type="Marker2D" parent="Markers/Recovery" unique_id=1499742253]
+position = Vector2(423, 864)
+
+[node name="RecoveryPoint_10" type="Marker2D" parent="Markers/Recovery" unique_id=1985877080]
+position = Vector2(472, 976)
+
+[node name="RecoveryPoint_11" type="Marker2D" parent="Markers/Recovery" unique_id=1651625795]
+position = Vector2(400, 576)
+
+[node name="Death" type="Node2D" parent="Markers" unique_id=1440944829]
+visible = false
+
+[node name="DeathPosition_01" type="Marker2D" parent="Markers/Death" unique_id=680321993]
+position = Vector2(814, 1600)
+
+[node name="DeathPosition_02" type="Marker2D" parent="Markers/Death" unique_id=1765991493]
+position = Vector2(882, 1264)
+
+[node name="DeathPosition_03" type="Marker2D" parent="Markers/Death" unique_id=1369512474]
+position = Vector2(1280, 1264)
+
+[node name="DeathPosition_04" type="Marker2D" parent="Markers/Death" unique_id=579976869]
+position = Vector2(1394, 976)
+
+[node name="DeathPosition_05" type="Marker2D" parent="Markers/Death" unique_id=1926552473]
+position = Vector2(1233, 896)
+
+[node name="DeathPosition_06" type="Marker2D" parent="Markers/Death" unique_id=1584246112]
+position = Vector2(1040, 864)
+
+[node name="DeathPosition_07" type="Marker2D" parent="Markers/Death" unique_id=192457365]
+position = Vector2(1512, 1392)
+
+[node name="DeathPosition_08" type="Marker2D" parent="Markers/Death" unique_id=1098746189]
+position = Vector2(1667, 1152)
+
+[node name="DeathPosition_09" type="Marker2D" parent="Markers/Death" unique_id=278579557]
+position = Vector2(513, 832)
+
+[node name="DeathPosition_10" type="Marker2D" parent="Markers/Death" unique_id=1831148053]
+position = Vector2(411, 1040)
+
+[node name="DeathPosition_11" type="Marker2D" parent="Markers/Death" unique_id=1154077722]
+position = Vector2(479, 544)
