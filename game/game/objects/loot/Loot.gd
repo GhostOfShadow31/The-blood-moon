@@ -11,7 +11,7 @@ var has_interacted: bool = false
 @export var loot: Dictionary[Item, int] = {}
 @export var loot_id: String # ex. "01", unique par loot
 
-# Restaure l'état sauvegardé sans rejouer k'animation
+# Restaure l'état sauvegardé sans rejouer l'animation
 func _ready() -> void:
 	super()
 	assert(loot_id != "", "Le loot %s n'a pas de loot_id" % name)
