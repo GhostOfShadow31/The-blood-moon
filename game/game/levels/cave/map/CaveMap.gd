@@ -2,7 +2,6 @@ extends Node2D
 
 @onready var canva_modulate: CanvasModulate = $Environment/CanvasModulate
 @onready var spike_layer: TileMapLayer = $Environment/CaveDecor.get_spike_layer()
-@onready var enemies: Node = $Entities/Enemies
 @onready var spawnpoints: Node = $Markers/Spawn
 @onready var recoverypoints: Node = $Markers/Recovery
 @onready var death_positions: Node = $Markers/Death

@@ -8,7 +8,7 @@ const LEVELS = {
 var current_level: Level
 
 @onready var world: Node2D = $World
-@onready var player: Node2D = $Player
+@onready var player: Player = $Player
 @onready var death: Node2D = $Death
 @onready var camera: Camera2D = $Camera2D
 
@@ -17,10 +17,8 @@ func _ready() -> void:
 	setup_camera()
 	
 	player.attack_enemy.connect(handle_player_damage)
-	
-	var enemies: Array[Enemy] = current_level.get_enemies()
-	for enemy in enemies:
-		enemy.attack_player.connect(handle_enemy_damage)
+	player.health_changed.connect(_on_player_changed)
+	player.died.connect(_on_player_died)
 
 func _process(_delta: float) -> void:
 	if current_level.is_spike(player.get_hurtbox().global_position):
@@ -88,9 +86,7 @@ func handle_environment_damage() -> void:
 	
 	await get_tree().create_timer(0.25).timeout
 	
-	if player.is_dead():
-		handle_death()
-	else:
+	if not player.is_dead():
 		player.recover(current_level.get_safe_recovery_position(player.global_position))
 
 # Gère les dégâts d'ennemis
@@ -101,9 +97,6 @@ func handle_enemy_damage(damage: int, from: Vector2) -> void:
 		current_level.switch_to_death_ambiance(true)
 		
 	player.apply_knockback(from)
-	
-	if player.is_dead():
-		handle_death()
 
 # Gère les dégâts du joueur
 func handle_player_damage(enemy: Enemy, damage: int) -> void:
@@ -111,7 +104,7 @@ func handle_player_damage(enemy: Enemy, damage: int) -> void:
 	enemy.take_damage(damage, player.global_position)
 
 # Gère la mort du joueur
-func handle_death() -> void:
+func _on_player_died() -> void:
 	death.show_death(true)
 	death.go_to(current_level.get_death_position(player.global_position))
 	
@@ -130,3 +123,7 @@ func hit_freeze(duration: float) -> void:
 	Engine.time_scale = 0.05
 	await get_tree().create_timer(duration, true).timeout
 	Engine.time_scale = 1.0
+
+# Switch evrs l'ambiance de la mort s'il reste 1 PV
+func _on_player_changed(current: int, _maximum: int) -> void:
+	current_level.switch_to_death_ambiance(current == 1)

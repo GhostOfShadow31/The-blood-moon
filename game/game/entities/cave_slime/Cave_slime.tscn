@@ -166,8 +166,9 @@ size = Vector2(53, 6)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_00ny0"]
 size = Vector2(113, 39)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lli32"]
-size = Vector2(21, 13)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_un7ae"]
+radius = 6.5
+height = 21.0
 
 [node name="CaveSlime" type="CharacterBody2D" unique_id=1655714619]
 collision_layer = 4
@@ -194,18 +195,19 @@ shape = SubResource("RectangleShape2D_til2y")
 
 [node name="PlayerDetector" type="Area2D" parent="." unique_id=1457148169]
 visible = false
+collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" unique_id=1780342838]
 position = Vector2(-0.5, -17.5)
 shape = SubResource("RectangleShape2D_00ny0")
 
 [node name="HitBox" type="Area2D" parent="." unique_id=405721200]
-visible = false
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1608063746]
 position = Vector2(-0.5, -1.5)
-shape = SubResource("RectangleShape2D_lli32")
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_un7ae")
 
 [connection signal="body_entered" from="WallDetector" to="." method="_on_wall_detector_body_entered"]
 [connection signal="body_entered" from="PlayerDetector" to="." method="_on_player_detector_body_entered"]

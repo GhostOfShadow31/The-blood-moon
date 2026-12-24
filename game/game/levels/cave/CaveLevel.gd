@@ -53,15 +53,6 @@ func switch_to_death_ambiance(value: bool) -> void:
 	else:
 		tween.tween_property(map.canva_modulate, "color", map.CANVAS_MODULATE_SHADE["default"], 0.75)
 
-func get_enemies() -> Array[Enemy]:
-	var map_enemies: Array[Node] = map.enemies.get_children()
-	var enemies: Array[Enemy] = []
-	for enemy: Node in map_enemies:
-		if enemy is Enemy:
-			enemies.append(enemy)
-	
-	return enemies
-
 # Renvoie la position la plus proche
 func get_closer_position(from: Vector2, positions: Array[Node]) -> Vector2:
 	var choosen_position: Node2D = null
