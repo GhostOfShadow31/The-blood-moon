@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b44y4bjjd4v7u"]
+
+[ext_resource type="Script" uid="uid://b5emc8qsf6mml" path="res://game/objects/mushroom/Mushroom.gd" id="1_j37pn"]
+
+[sub_resource type="Gradient" id="Gradient_o3ibm"]
+offsets = PackedFloat32Array(0, 0.32)
+colors = PackedColorArray(1, 1, 1, 0.49803922, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_brvs8"]
+gradient = SubResource("Gradient_o3ibm")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j37pn"]
+
+[node name="Mushroom" type="Node2D" unique_id=1044669032 node_paths=PackedStringArray("area")]
+script = ExtResource("1_j37pn")
+area = NodePath("Area2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1093265573]
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=665228724]
+texture = SubResource("GradientTexture2D_brvs8")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1773775590]
+visible = false
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=300682342]
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_j37pn")

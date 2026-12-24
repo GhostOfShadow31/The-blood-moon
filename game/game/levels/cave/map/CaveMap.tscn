@@ -3,13 +3,17 @@
 [ext_resource type="Script" uid="uid://boi7yf3mhylq4" path="res://game/levels/cave/map/CaveMap.gd" id="1_uylaq"]
 [ext_resource type="PackedScene" uid="uid://c5ehy7bfckbe8" path="res://game/levels/cave/decor/CaveDecor.tscn" id="4_71wv1"]
 [ext_resource type="Texture2D" uid="uid://bilkggrq4cep5" path="res://assets/levels/cave/lights/sortie.tres" id="4_uylaq"]
+[ext_resource type="Resource" uid="uid://bmxt5gdwdnxjn" path="res://game/ressources/items/ennemies/Cave_slime.tres" id="6_3twu5"]
 [ext_resource type="Texture2D" uid="uid://c5knsso8swdbr" path="res://assets/levels/cave/lights/torchlight.tres" id="7_vd7jv"]
 [ext_resource type="PackedScene" uid="uid://btr12l074e5d7" path="res://game/objects/dead_slime/Dead_slime.tscn" id="10_y71it"]
 [ext_resource type="PackedScene" uid="uid://b0cxh4r73jyau" path="res://game/entities/cave_slime/Cave_slime.tscn" id="11_7r60c"]
+[ext_resource type="PackedScene" uid="uid://b44y4bjjd4v7u" path="res://game/objects/mushroom/Mushroom.tscn" id="12_pfeke"]
 [ext_resource type="PackedScene" uid="uid://buf0sl1l7hrfo" path="res://game/objects/wall/Wall.tscn" id="12_qr2qm"]
 [ext_resource type="PackedScene" uid="uid://dbkhqt0txrnwb" path="res://game/objects/loot/Loot.tscn" id="13_4fjvv"]
+[ext_resource type="Resource" uid="uid://dhmjif3cdquv4" path="res://game/ressources/items/mushrooms/Aspen.tres" id="13_7w2i0"]
 [ext_resource type="Script" uid="uid://b6wadkel4w2du" path="res://game/ressources/Item.gd" id="14_ac8h0"]
 [ext_resource type="Resource" uid="uid://cf6xu7mr31flq" path="res://game/ressources/items/potions/BasicPotion.tres" id="15_65gun"]
+[ext_resource type="Resource" uid="uid://k8tiij1nwlhe" path="res://game/ressources/items/mushrooms/Bare_toothed_russula.tres" id="15_lrnuo"]
 [ext_resource type="Resource" uid="uid://daav6jfnu0d3x" path="res://game/ressources/items/potions/BasicPotion2.tres" id="16_q0j37"]
 [ext_resource type="PackedScene" uid="uid://brqr2w4imkrhy" path="res://game/objects/puzzle_element/crystal/CrystalElement.tscn" id="17_65gun"]
 [ext_resource type="Script" uid="uid://bpbhw4v8u256d" path="res://game/systems/puzzles/SequencePuzzle.gd" id="17_q0j37"]
@@ -119,24 +123,31 @@ texture = ExtResource("7_vd7jv")
 
 [node name="CaveSlime_01" parent="Entities/Enemies" unique_id=1655714619 instance=ExtResource("11_7r60c")]
 position = Vector2(1129, 1307)
+bestiary_entry = ExtResource("6_3twu5")
 
 [node name="CaveSlime_02" parent="Entities/Enemies" unique_id=823726666 instance=ExtResource("11_7r60c")]
 position = Vector2(1033, 1419)
+bestiary_entry = ExtResource("6_3twu5")
 
 [node name="CaveSlime_03" parent="Entities/Enemies" unique_id=121415351 instance=ExtResource("11_7r60c")]
 position = Vector2(1784, 1355)
+bestiary_entry = ExtResource("6_3twu5")
 
 [node name="CaveSlime_04" parent="Entities/Enemies" unique_id=1630570496 instance=ExtResource("11_7r60c")]
 position = Vector2(313, 635)
+bestiary_entry = ExtResource("6_3twu5")
 
 [node name="CaveSlime_05" parent="Entities/Enemies" unique_id=563431169 instance=ExtResource("11_7r60c")]
 position = Vector2(312, 539)
+bestiary_entry = ExtResource("6_3twu5")
 
 [node name="CaveSlime_06" parent="Entities/Enemies" unique_id=1552822050 instance=ExtResource("11_7r60c")]
 position = Vector2(488, 539)
+bestiary_entry = ExtResource("6_3twu5")
 
 [node name="CaveSlime_07" parent="Entities/Enemies" unique_id=1436681362 instance=ExtResource("11_7r60c")]
 position = Vector2(489, 635)
+bestiary_entry = ExtResource("6_3twu5")
 
 [node name="Objects" type="Node" parent="." unique_id=963246101]
 
@@ -266,9 +277,19 @@ position = Vector2(264, 776)
 rotation = 3.1415927
 loot_id = "05"
 
-[node name="Decor" type="Node2D" parent="Objects" unique_id=304452681]
+[node name="Mushrooms" type="Node2D" parent="Objects" unique_id=1367702450]
 
-[node name="DeadSlime" parent="Objects/Decor" unique_id=1471190440 instance=ExtResource("10_y71it")]
+[node name="Mushroom_1" parent="Objects/Mushrooms" unique_id=1044669032 instance=ExtResource("12_pfeke")]
+position = Vector2(1881, 1609)
+collectible = ExtResource("13_7w2i0")
+
+[node name="Mushroom_2" parent="Objects/Mushrooms" unique_id=1430644983 instance=ExtResource("12_pfeke")]
+position = Vector2(455, 297)
+collectible = ExtResource("15_lrnuo")
+
+[node name="Pnjs" type="Node2D" parent="Objects" unique_id=304452681]
+
+[node name="DeadSlime" parent="Objects/Pnjs" unique_id=1471190440 instance=ExtResource("10_y71it")]
 position = Vector2(536, 1371)
 
 [node name="Puzzles" type="Node" parent="." unique_id=1951318986]
@@ -387,7 +408,7 @@ texture = SubResource("GradientTexture2D_sfppx")
 [node name="Spawn" type="Node2D" parent="Markers" unique_id=1139955426]
 
 [node name="Default" type="Marker2D" parent="Markers/Spawn" unique_id=1077837434]
-position = Vector2(677, 1666)
+position = Vector2(1200, 1637)
 
 [node name="SpawnPoint_01" type="Marker2D" parent="Markers/Spawn" unique_id=999550475]
 position = Vector2(1122, 0)
