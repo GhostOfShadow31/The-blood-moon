@@ -85,5 +85,6 @@ animation = &"cracked"
 visible = false
 
 [node name="PointLight2D" type="PointLight2D" parent="." index="3" unique_id=2027836100]
+z_index = 2
 energy = 1.5
 texture = SubResource("GradientTexture2D_r1p70")

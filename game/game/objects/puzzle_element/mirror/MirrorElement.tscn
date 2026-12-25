@@ -58,6 +58,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_32oxg"]
 
 [node name="PuzzleElement" unique_id=56928286 instance=ExtResource("1_gvjp7")]
+z_index = 2
 rotation = -0.7853982
 script = ExtResource("2_32oxg")
 state_count = 4
