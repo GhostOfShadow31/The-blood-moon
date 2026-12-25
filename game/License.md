@@ -11,6 +11,7 @@ Ce document répertorie les ressources externes utilisées dans **The Blood Moon
 | Textures Grotte | Minimalist Cave Tileset & Slime! | Odiurd | CC BY 4.0 (d) | [Lien](https://odiurd.itch.io/tileset) |
 | Torches | Pixelart Torches | PixLeroy | CCO | [Lien](https://pixleroy.itch.io/pixel-torches) |
 | Journal | BookStyles | Crusenho | CC BY 4.0 | [Lien](https://crusenho.itch.io/complete-ui-book-styles-pack) |
+| Champignons | Valley Friends Edible Mushrooms | Pixeleria | CCO | [Lien](https://pixerelia.itch.io/vf-edible-mushrooms) |
 
 ## Outils d'IA utilisés
 
