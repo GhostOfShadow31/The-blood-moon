@@ -20,6 +20,10 @@ var health: int
 
 func _ready() -> void:
 	assert(wall_id != "", "Le mur %s n'a pas de wall_id" % name)
+	add_to_group("wall")
+	for other in get_tree().get_nodes_in_group("wall"):
+		assert(other == self or other.wall_id != wall_id, "wall_id est en double : %s" % wall_id)
+	
 	for s: AnimatedSprite2D in $Sprite.get_children():
 		s.play(type_wall_animation_name[type_wall])
 	
@@ -39,10 +43,6 @@ func take_damage(amount: int, source_position: Vector2) -> void:
 	
 	health = max(health - amount, 0)
 	if health <= 0: die()
-
-# Recevoir un knockback
-func apply_knockback(_source_position: Vector2, _knockback_force: Vector2) -> void:
-	pass # Pas de knockback sur un mur
 
 # Savoir si l'entité est morte
 func is_dead() -> bool:

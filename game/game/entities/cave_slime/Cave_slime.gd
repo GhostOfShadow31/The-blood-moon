@@ -9,7 +9,7 @@ const DAMAGE: int = 1
 @export var time_to_apex: float = 0.30
 @export var move_speed: float = 30.0
 @export var jump_cooldown: float = 2.0
-@export var knockback_multiplier: float = 2.5
+@export var knockback_force: Vector2 = Vector2(25, 25)
 @export var max_health: int = 2
 @export var damage: int = 1
 @export var bestiary_entry: Item # ENtrée du journal
@@ -32,6 +32,7 @@ var jump_velocity:
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var jump_timer: Timer = $JumpTimer
+@onready var hit_box: Area2D = $HitBox
 
 # --- CYCLE DE VIE ---
 # Initialise la vie, le timer de saut et les animations
@@ -53,6 +54,7 @@ func _physics_process(delta: float) -> void:
 			handle_movement()
 		State.HURT, State.DEAD:
 			apply_ground_friction(delta)
+	_damage_over_lapping_player()
 	move_and_slide()
 	update_animation()
 
@@ -98,7 +100,7 @@ func define_direction_chase() -> void:
 
 # --- COMBAT ---
 # Subit des dégâts ; ignoré si mort ou invulnérable
-func take_damage(amount: int, _source_position: Vector2) -> void:
+func take_damage(amount: int, source_position: Vector2 = Vector2.INF) -> void:
 	if is_dead() or invulnerability_timer > 0.0: return
 	
 	invulnerability_timer = INVULNERABILITY_TIME
@@ -110,14 +112,16 @@ func take_damage(amount: int, _source_position: Vector2) -> void:
 	
 	state = State.HURT
 	sprite.play("hurt")
+	
+	if source_position != Vector2.INF: _apply_knockback(source_position)
 
 # Repousse le slime à l'opposé de la source
-func apply_knockback(source_position: Vector2, knockback_force: Vector2) -> void:
+func _apply_knockback(source_position: Vector2) -> void:
 	if is_dead() or invulnerability_timer > 0.0: return
 	
 	var dir: int = int(signf(global_position.x - source_position.x))
-	velocity.x = dir * knockback_force.x * knockback_multiplier
-	velocity.y = -knockback_force.y * knockback_multiplier
+	velocity.x = dir * knockback_force.x * knockback_force.x
+	velocity.y = -knockback_force.y * knockback_force.y
 
 # Passe à l'état mort et enregistre l'ennemi dans le bestiaire
 func die() -> void:
@@ -165,3 +169,10 @@ func _on_player_detector_body_entered(body: Node2D) -> void:
 func _on_hit_box_body_entered(body: Node2D) -> void:
 	if body is Player and not is_dead():
 		body.take_damage(DAMAGE, global_position)
+
+# Blesse le joueur tant qu'il touche le slime (il gère lui-même son individualité)
+func _damage_over_lapping_player() -> void:
+	if is_dead(): return
+	for body: Node2D in hit_box.get_overlapping_bodies():
+		if body is Player:
+			body.take_damage(damage, global_position)

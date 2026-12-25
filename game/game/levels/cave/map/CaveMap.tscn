@@ -46,7 +46,7 @@ script = ExtResource("1_uylaq")
 color = Color(0.24705882, 0.21176471, 0.32941177, 1)
 
 [node name="ColorRect" type="ColorRect" parent="Environment" unique_id=69328701]
-z_index = -1
+z_index = -30
 custom_minimum_size = Vector2(976, 576)
 offset_right = 2000.0
 offset_bottom = 1712.0
@@ -261,20 +261,32 @@ loot_id = "01"
 
 [node name="Loot_2" parent="Objects/Loots" unique_id=1444827062 instance=ExtResource("13_4fjvv")]
 position = Vector2(920, 1400)
+loot = Dictionary[ExtResource("14_ac8h0"), int]({
+ExtResource("15_65gun"): 1
+})
 loot_id = "02"
 
 [node name="Loot_3" parent="Objects/Loots" unique_id=1510297110 instance=ExtResource("13_4fjvv")]
 position = Vector2(1544, 1016)
+loot = Dictionary[ExtResource("14_ac8h0"), int]({
+ExtResource("15_65gun"): 1
+})
 loot_id = "03"
 
 [node name="Loot_4" parent="Objects/Loots" unique_id=1948784807 instance=ExtResource("13_4fjvv")]
 position = Vector2(1912, 392)
 rotation = 3.1415927
+loot = Dictionary[ExtResource("14_ac8h0"), int]({
+ExtResource("15_65gun"): 1
+})
 loot_id = "04"
 
 [node name="Loot_5" parent="Objects/Loots" unique_id=516799763 instance=ExtResource("13_4fjvv")]
 position = Vector2(264, 776)
 rotation = 3.1415927
+loot = Dictionary[ExtResource("14_ac8h0"), int]({
+ExtResource("15_65gun"): 1
+})
 loot_id = "05"
 
 [node name="Mushrooms" type="Node2D" parent="Objects" unique_id=1367702450]
@@ -374,7 +386,7 @@ position = Vector2(1384, 496)
 position = Vector2(1496.0001, 496.00006)
 
 [node name="Trigger" parent="Puzzles/Mirrors" unique_id=594143928 instance=ExtResource("25_m7sae")]
-z_index = 11
+z_index = 2
 position = Vector2(1456, 625)
 
 [node name="Source" type="Marker2D" parent="Puzzles/Mirrors" unique_id=10366266]
@@ -389,7 +401,7 @@ collision_mask = 32
 shape = SubResource("RectangleShape2D_m7sae")
 
 [node name="BeamLine" type="Line2D" parent="Puzzles/Mirrors" unique_id=1825864076]
-z_index = 100
+z_index = 4
 points = PackedVector2Array(1576, 368)
 width = 6.0
 default_color = Color(0.71708, 0.6083999, 0.78, 1)
@@ -408,7 +420,7 @@ texture = SubResource("GradientTexture2D_sfppx")
 [node name="Spawn" type="Node2D" parent="Markers" unique_id=1139955426]
 
 [node name="Default" type="Marker2D" parent="Markers/Spawn" unique_id=1077837434]
-position = Vector2(1200, 1637)
+position = Vector2(1482, 619)
 
 [node name="SpawnPoint_01" type="Marker2D" parent="Markers/Spawn" unique_id=999550475]
 position = Vector2(1122, 0)

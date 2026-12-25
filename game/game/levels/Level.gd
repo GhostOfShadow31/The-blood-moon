@@ -38,3 +38,8 @@ func get_death_position(_death_position: Vector2) -> Vector2:
 # Changer la couleur du CanvaModulate pour,l'apparition du pnj "Death"
 func switch_to_death_ambiance(_value: bool) -> void:
 	assert(false, "Must be implemented")
+
+# Indique si un pique est présent à la position donnée
+func is_spike(_from_position: Vector2) -> bool:
+	assert(false, "Must be implemented")
+	return false

@@ -4,6 +4,8 @@ extends CharacterBody2D
 var is_ui_open: bool = false
 
 func _ready() -> void:
+	has_sword = true
+	print("Player.gd:7 - À supprimer")
 	anim_controller.setup(self, animated_sprite)
 
 func _physics_process(delta: float) -> void:
@@ -15,7 +17,7 @@ func _physics_process(delta: float) -> void:
 		handle_movement()
 		handle_jump()
 	else:
-		velocity.x = 0.0
+		if not is_knocked_back: velocity.x = 0.0
 	
 	handle_gravity(delta)
 	
@@ -59,6 +61,8 @@ var invulnerability_timer: float = 0.0
 func update_timers(delta: float) -> void:
 	if invulnerability_timer > 0.0:
 		invulnerability_timer -= delta
+		if invulnerability_timer < 0.0:
+			invulnerability_timer = 0.0
 	if is_knocked_back:
 		knockback_timer -= delta
 		if knockback_timer <= 0:
@@ -115,14 +119,12 @@ func handle_interaction() -> void:
 # ATTACK
 # =========================
 
-signal attack_enemy(enemy: Enemy, damage: int)
-
 @onready var hitbox_right: CollisionShape2D = $HitBox/Right
 @onready var hitbox_left: CollisionShape2D = $HitBox/Left
 
 @export var has_sword: bool = false
 @export var damage: int = 1
-@export var knockback_power: Vector2 = Vector2(10, 10)
+
 var is_attacking: bool = false
 var attack_buffer_locked: bool = false
 var attack_facing: int = 1
@@ -155,7 +157,7 @@ func disable_attack_hitbox() -> void:
 
 func _on_hit_box_body_entered(body: Node2D) -> void:
 	if body is Enemy:
-		attack_enemy.emit(body, damage)
+		body.take_damage(damage, global_position)
 
 # =========================
 # ANIMATION
@@ -170,14 +172,16 @@ func update_animation() -> void:
 # KNOCKBACK
 # =========================
 
-@export var knockback_force: Vector2 = Vector2(150, 150)
+@export var knockback_force: Vector2 = Vector2(100, 70)
 var is_knocked_back: bool = false
 
-func apply_knockback(source_position: Vector2) -> void:
+func _apply_knockback(source_position: Vector2) -> void:
 	is_knocked_back = true
 	knockback_timer = KNOCKBACK_TIME
 	
-	var direction: int = sign(global_position.x - source_position.x)
+	var direction: int = int(signf(global_position.x - source_position.x))
+	if direction == 0:
+		direction = -facing
 	
 	velocity.x = direction * knockback_force.x
 	velocity.y = -knockback_force.y
@@ -185,6 +189,9 @@ func apply_knockback(source_position: Vector2) -> void:
 # =========================
 # HEALTH
 # =========================
+
+signal health_changed(current: int, maximum: int)
+signal died
 
 @onready var hurtbox: CollisionShape2D = $HurtBox/CollisionShape2D
 
@@ -198,12 +205,13 @@ enum State {
 var state: State = State.ALIVE
 var health: int = max_health
 
-func take_damage(amount: int) -> void:
-	if !can_take_damage():
+func take_damage(amount: int, source_position: Vector2 = Vector2.INF) -> void:
+	if not can_take_damage():
 		return
 	
 	invulnerability_timer = INVULNERABILITY_TIME
-	health = max(health - amount, 0) # Bornée par le bas à 0
+	health = max(health - amount, 0)
+	health_changed.emit(health, max_health)
 	print("PV: ", health)
 	
 	if health <= 0:
@@ -212,6 +220,8 @@ func take_damage(amount: int) -> void:
 		return
 	
 	anim_controller.play_hurt_animation()
+	if source_position != Vector2.INF:
+		_apply_knockback(source_position)
 
 func can_take_damage() -> bool:
 	return false if invulnerability_timer > 0.0 else true
@@ -224,6 +234,7 @@ func set_hp(value: int) -> void:
 	health = value if value < max_health else max_health
 	state = State.ALIVE
 	print("Seuil de PV: ", health)
+	health_changed.emit(health, max_health)
 
 func get_health() -> int:
 	return health
@@ -232,6 +243,7 @@ func is_dead() -> bool:
 	return state == State.DEAD
 
 func die() -> void:
+	died.emit()
 	anim_controller.play_die_animation()
 
 func get_hurtbox() -> CollisionShape2D:

@@ -15,6 +15,14 @@ var has_interacted: bool = false
 func _ready() -> void:
 	super()
 	assert(loot_id != "", "Le loot %s n'a pas de loot_id" % name)
+	assert(not loot.is_empty(), "Le loot %s est vide" % name)
+	for item: Item in loot:
+		assert(item.category == Item.CATEGORY_CONSUMABLES, "%s : %s n'est pas un consommable" % [name, item.item_name])
+		assert(loot[item] > 0, "%s : quantité invalide pour %s" % [name, item.item_name])
+	add_to_group("loot")
+	for other in get_tree().get_nodes_in_group("loot"):
+		assert(other == self or other.loot_id != loot_id, "loot_id est en double : %s" % loot_id)
+	
 	has_interacted = GameData.get_level_state(_save_key(), false)
 	if has_interacted:
 		_apply_opened_state()

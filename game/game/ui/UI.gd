@@ -10,6 +10,12 @@ var current: CurrentPanel = CurrentPanel.NONE
 
 var player: Player = null
 
+# Ouvre ou ferme le journal et la carte selon les entrées
+func _unhandled_input(event: InputEvent) -> void:
+	if player == null: return
+	if event.is_action_pressed("ui_journal"): toggle_journal()
+	elif event.is_action_pressed("ui_map"): toggle_map()
+
 # Initialise la map avec le joueur et le niveau dans lequel il est présent
 func initialize(p: Player, l: Level) -> void:
 	player = p
